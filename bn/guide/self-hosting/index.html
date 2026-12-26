@@ -1,0 +1,1335 @@
+
+<!doctype html>
+<html lang="bn" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="সবসময় চালু থাকে এমন মেশিনে একটি রানার সেটআপ করুন: কী লাগে, কোথায় যোগাযোগ করে, আর কীভাবে দেখভাল করবেন।">
+      
+      
+      
+        <link rel="canonical" href="https://getcapra.dev/bn/guide/self-hosting/">
+      
+      
+        <link rel="prev" href="../sso/">
+      
+      
+        <link rel="next" href="../what-we-hold/">
+      
+      
+        
+          <link rel="alternate" href="../../../guide/self-hosting/" hreflang="en">
+        
+          <link rel="alternate" href="../../../zh/guide/self-hosting/" hreflang="zh">
+        
+          <link rel="alternate" href="../../../hi/guide/self-hosting/" hreflang="hi">
+        
+          <link rel="alternate" href="../../../es/guide/self-hosting/" hreflang="es">
+        
+          <link rel="alternate" href="../../../ar/guide/self-hosting/" hreflang="ar">
+        
+          <link rel="alternate" href="../../../fr/guide/self-hosting/" hreflang="fr">
+        
+          <link rel="alternate" href="./" hreflang="bn">
+        
+          <link rel="alternate" href="../../../pt/guide/self-hosting/" hreflang="pt">
+        
+          <link rel="alternate" href="../../../id/guide/self-hosting/" hreflang="id">
+        
+          <link rel="alternate" href="../../../ru/guide/self-hosting/" hreflang="ru">
+        
+          <link rel="alternate" href="../../../vi/guide/self-hosting/" hreflang="vi">
+        
+      
+      
+      <link rel="icon" href="../../../assets/capra.svg">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>নিজে রানার হোস্ট করা - Capra</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/capra.css">
+    
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+
+
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#f8f7f1">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#13130f">
+<link rel="apple-touch-icon" href="../../../assets/touch-icon.png">
+<meta property="og:site_name" content="Capra">
+<meta property="og:type" content="website">
+<meta property="og:title" content="নিজে রানার হোস্ট করা">
+<meta property="og:description" content="সবসময় চালু থাকে এমন মেশিনে একটি রানার সেটআপ করুন: কী লাগে, কোথায় যোগাযোগ করে, আর কীভাবে দেখভাল করবেন।">
+<meta property="og:url" content="https://getcapra.dev/bn/guide/self-hosting/">
+<meta property="og:image" content="https://getcapra.dev/assets/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Capra: Get it built. Keep the say.">
+<meta name="twitter:card" content="summary_large_image">
+
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="capra-light" data-md-color-primary="custom" data-md-color-accent="custom">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#self-hosting-runners" class="md-skip">
+          কনটেন্টে যান
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+        <aside class="md-banner">
+          <div class="md-banner__inner md-grid md-typeset">
+            
+            সাইন আপ এখনো খোলেনি। ততদিন <a href="../how-it-works/">দেখে নিন এটি কীভাবে কাজ করে</a>।
+          </div>
+          
+        </aside>
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow md-header--lifted" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="হেডার">
+    <a href="../../" title="Capra" class="md-header__button md-logo" aria-label="Capra" data-md-component="logo">
+      
+  <img src="../../../assets/capra.svg" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Capra
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              নিজে রানার হোস্ট করা
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="capra-light" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Switch to dark"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Switch to light"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+      <div class="md-header__option">
+  <div class="md-select">
+    
+    <button class="md-header__button md-icon" aria-label="ভাষা নির্বাচন করুণ">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m12.87 15.07-2.54-2.51.03-.03A17.5 17.5 0 0 0 14.07 6H17V4h-7V2H8v2H1v2h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2zm-2.62 7 1.62-4.33L19.12 17z"/></svg>
+    </button>
+    <div class="md-select__inner">
+      <ul class="md-select__list">
+        
+          <li class="md-select__item">
+            <a href="../../../guide/self-hosting/" hreflang="en" class="md-select__link">
+              English
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="../../../zh/guide/self-hosting/" hreflang="zh" class="md-select__link">
+              简体中文
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="../../../hi/guide/self-hosting/" hreflang="hi" class="md-select__link">
+              हिन्दी
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="../../../es/guide/self-hosting/" hreflang="es" class="md-select__link">
+              Español
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="../../../ar/guide/self-hosting/" hreflang="ar" class="md-select__link">
+              العربية
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="../../../fr/guide/self-hosting/" hreflang="fr" class="md-select__link">
+              Français
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="./" hreflang="bn" class="md-select__link">
+              বাংলা
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="../../../pt/guide/self-hosting/" hreflang="pt" class="md-select__link">
+              Português
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="../../../id/guide/self-hosting/" hreflang="id" class="md-select__link">
+              Bahasa Indonesia
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="../../../ru/guide/self-hosting/" hreflang="ru" class="md-select__link">
+              Русский
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="../../../vi/guide/self-hosting/" hreflang="vi" class="md-select__link">
+              Tiếng Việt
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</div>
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="অনুসন্ধান করুন" placeholder="অনুসন্ধান করুন" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="অনুসন্ধান করুন">
+        
+        <button type="reset" class="md-search__icon md-icon" title="রিসেট" aria-label="রিসেট" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            অনুসন্ধান শুরু করা হচ্ছে
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+    
+      
+<nav class="md-tabs" aria-label="ট্যাব" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../" class="md-tabs__link">
+        
+  
+  
+    
+  
+  হোম
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../" class="md-tabs__link">
+          
+  
+  
+    
+  
+  গাইড
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+    
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="ন্যাভিগেশন" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../" title="Capra" class="md-nav__button md-logo" aria-label="Capra" data-md-component="logo">
+      
+  <img src="../../../assets/capra.svg" alt="logo">
+
+    </a>
+    Capra
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    হোম
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" checked>
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    গাইড
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2" id="__nav_2_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    গাইড
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_2" id="__nav_2_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    শুরু
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    শুরু
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../quick-start/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    কুইক স্টার্ট
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../plain-words/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    কোড না লিখে
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../how-it-works/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    একটি চেঞ্জ কীভাবে এগোয়
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../own-lifecycle/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    আপনার নিজের লাইফসাইকেল (AI-DLC)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../data-platform/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ডেটা প্ল্যাটফর্ম
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_3" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_2_3" id="__nav_2_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    আপনার টিমের জন্য সাজান
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_3_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_2_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    আপনার টিমের জন্য সাজান
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../people/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    মানুষজন ও রোল
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../sso/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SSO সেটআপ
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    নিজে রানার হোস্ট করা
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    নিজে রানার হোস্ট করা
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="সূচি তালিকা">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      সূচি তালিকা
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#what-the-machine-needs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        মেশিনে যা লাগে
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#set-it-up-on-linux" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Linux-এ সেটআপ করুন
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#run-more-than-one" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        একাধিক চালান
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#keep-it-up-to-date" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        আপ টু ডেট রাখুন
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#warehouse-credentials" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ওয়্যারহাউস ক্রেডেনশিয়াল
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#if-the-machine-is-lost" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        মেশিনটি হারিয়ে গেলে
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../what-we-hold/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    আমরা কী রাখি
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../questions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    প্রশ্নোত্তর
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="সূচি তালিকা">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      সূচি তালিকা
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#what-the-machine-needs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        মেশিনে যা লাগে
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#set-it-up-on-linux" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Linux-এ সেটআপ করুন
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#run-more-than-one" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        একাধিক চালান
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#keep-it-up-to-date" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        আপ টু ডেট রাখুন
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#warehouse-credentials" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ওয়্যারহাউস ক্রেডেনশিয়াল
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#if-the-machine-is-lost" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        মেশিনটি হারিয়ে গেলে
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="self-hosting-runners">নিজে রানার হোস্ট করা<a class="headerlink" href="#self-hosting-runners" title="Permanent link">&para;</a></h1>
+<p>পোর্টাল হোস্ট করি আমরা; <strong>রানার</strong> হোস্ট করেন আপনি। শুরুতে ল্যাপটপেই চলে, কিন্তু সে ঘুমালে কাজও থামে। এই পাতায় সবসময় চালু থাকে এমন মেশিনে রানার সেটআপ করা দেখানো হয়েছে।</p>
+<p>পোর্টালও নিজের ক্লাউডে চালাতে চাইলে <a href="../../pricing/">BYOC</a> সম্পর্কে জিজ্ঞেস করুন: এর আলাদা লাইসেন্স, আর সেটআপ গাইড আমরা তার সঙ্গেই পাঠাই।</p>
+<h2 id="what-the-machine-needs">মেশিনে যা লাগে<a class="headerlink" href="#what-the-machine-needs" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>যা লাগে</th>
+<th>বিবরণ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>সিস্টেম</td>
+<td>Linux, বা macOS</td>
+</tr>
+<tr>
+<td>আকার</td>
+<td>শুরুতে 2টি CPU আর 4 GB মেমরি; আপনার নিজের বিল্ড আর টেস্টে যতটা লাগে</td>
+</tr>
+<tr>
+<td>সফটওয়্যার</td>
+<td>Node 22.12 বা তার পরের ভার্সন, <code>git</code>, <code>gh</code>, Claude Code (আর কোনো সিট Codex দিয়ে চললে Codex); Linux-এ সঙ্গে <code>bubblewrap</code> আর <code>socat</code>; ডেটা প্ল্যাটফর্মের জন্য <code>uv</code></td>
+</tr>
+<tr>
+<td>অ্যাকাউন্ট</td>
+<td>আপনার রিপোতে পুশ করতে পারে এমন একটি GitHub অ্যাকাউন্ট, আর একটি Claude প্ল্যান (Codex সিট থাকলে Codex সাইন ইনও)</td>
+</tr>
+</tbody>
+</table>
+<p>রানার শুধু বাইরের দিকে যোগাযোগ করে। এর দিকে কোনো পোর্ট খুলবেন না, আর এই ঠিকানাগুলোতে HTTPS অনুমোদন করুন:</p>
+<ul>
+<li>আপনার Capra-র ঠিকানা</li>
+<li><code>github.com</code> আর <code>api.github.com</code></li>
+<li>Claude, <a href="https://code.claude.com/docs/en/network-config">Claude Code-এর নিজস্ব নেটওয়ার্ক পাতায়</a> যেমন তালিকা আছে, আর Codex-এর জন্য OpenAI-এর ডকসে দেওয়া হোস্টগুলো</li>
+<li><code>registry.npmjs.org</code>, Python-এর জন্য <code>pypi.org</code> আর <code>files.pythonhosted.org</code>, আর dbt-র জন্য <code>public.cdn.getdbt.com</code>, <code>hub.getdbt.com</code> ও <code>codeload.github.com</code></li>
+<li>আপনার ডেটা প্ল্যাটফর্মের ওয়্যারহাউস; MotherDuck-এর জন্য সঙ্গে <code>extensions.duckdb.org</code></li>
+</ul>
+<h2 id="set-it-up-on-linux">Linux-এ সেটআপ করুন<a class="headerlink" href="#set-it-up-on-linux" title="Permanent link">&para;</a></h2>
+<p>Debian বা Ubuntu-তে অ্যাডমিনিস্ট্রেটর হিসেবে রানারের জন্য আলাদা একটি ইউজার বানান:</p>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>apt<span class="w"> </span>install<span class="w"> </span>bubblewrap<span class="w"> </span>socat<span class="w"> </span>git<span class="w"> </span>gh
+sudo<span class="w"> </span>useradd<span class="w"> </span>--create-home<span class="w"> </span>--shell<span class="w"> </span>/bin/bash<span class="w"> </span>capra
+sudo<span class="w"> </span>-iu<span class="w"> </span>capra
+</code></pre></div>
+<p>সেই ইউজার হিসেবে GitHub আর Claude Code-এ সাইন ইন করুন (কোনো সিট Codex দিয়ে চললে <code>codex</code>-এও):</p>
+<div class="highlight"><pre><span></span><code>gh<span class="w"> </span>auth<span class="w"> </span>login
+claude
+</code></pre></div>
+<p><strong>অ্যাডমিন</strong> › <strong>রানার</strong>-এ রানার রেজিস্টার করুন, আর তার কমান্ডের দুটি অংশ এমন একটি ফাইলে রাখুন, যা শুধু ওই ইউজার পড়তে পারে:</p>
+<div class="highlight"><pre><span></span><code>install<span class="w"> </span>-m<span class="w"> </span><span class="m">600</span><span class="w"> </span>/dev/null<span class="w"> </span>~/runner.env
+nano<span class="w"> </span>~/runner.env
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><span class="na">CAPRA_RUNNER_TOKEN</span><span class="o">=</span><span class="s">&lt;token&gt;</span>
+<span class="na">CAPRA_START</span><span class="o">=</span><span class="s">https://&lt;your Capra&gt;/capra-agent-&lt;version&gt;.tgz --server https://&lt;your Capra&gt;/&lt;your organization&gt;</span>
+</code></pre></div>
+<p>যিনি <code>gh auth login</code> চালিয়েছেন তাঁর নামে নয়, আপনার অর্গানাইজেশনের GitHub App হিসেবে পুশ করতে চাইলে যোগ করুন তার আইডি, ইনস্টলেশন আর প্রাইভেট কি-র পাথ (শুধু এই ইউজার পড়তে পারবে)। রানার প্রতি ঘণ্টায় ইনস্টল করা রিপোগুলোর জন্য একটি টোকেন বানায় আর কখনো লিখে রাখে না, তাই ল্যাপটপ হারালে ফাঁস হয় বাতিল করা যায় এমন একটি কি, কারও পুরো GitHub নয়:</p>
+<div class="highlight"><pre><span></span><code><span class="na">CAPRA_GITHUB_APP_ID</span><span class="o">=</span><span class="s">123456</span>
+<span class="na">CAPRA_GITHUB_APP_INSTALLATION</span><span class="o">=</span><span class="s">7891011</span>
+<span class="na">CAPRA_GITHUB_APP_KEY</span><span class="o">=</span><span class="s">/home/capra/capra-app.pem</span>
+</code></pre></div>
+<p>অ্যাপটির <strong>Contents</strong> আর <strong>Pull requests</strong>-এ <em>Read and write</em> অনুমতি লাগে।</p>
+<p>আবার অ্যাডমিনিস্ট্রেটর হিসেবে <code>/etc/systemd/system/capra-runner.service</code> তৈরি করুন:</p>
+<div class="highlight"><pre><span></span><code><span class="k">[Unit]</span>
+<span class="na">Description</span><span class="o">=</span><span class="s">Capra runner</span>
+<span class="na">After</span><span class="o">=</span><span class="s">network-online.target</span>
+<span class="na">Wants</span><span class="o">=</span><span class="s">network-online.target</span>
+
+<span class="k">[Service]</span>
+<span class="na">User</span><span class="o">=</span><span class="s">capra</span>
+<span class="na">EnvironmentFile</span><span class="o">=</span><span class="s">/home/capra/runner.env</span>
+<span class="na">ExecStart</span><span class="o">=</span><span class="s">/bin/bash -lc 'exec npx --yes $CAPRA_START'</span>
+<span class="na">Restart</span><span class="o">=</span><span class="s">on-failure</span>
+<span class="na">RestartSec</span><span class="o">=</span><span class="s">10</span>
+
+<span class="k">[Install]</span>
+<span class="na">WantedBy</span><span class="o">=</span><span class="s">multi-user.target</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>systemctl<span class="w"> </span><span class="nb">enable</span><span class="w"> </span>--now<span class="w"> </span>capra-runner
+journalctl<span class="w"> </span>-u<span class="w"> </span>capra-runner<span class="w"> </span>-f
+</code></pre></div>
+<p>লগে দেখা যাবে <code>Running jobs from https://&lt;your Capra&gt;</code>, আর <strong>অ্যাডমিন</strong> › <strong>রানার</strong>-এ রানারটি <em>অনলাইন</em> দেখাবে।</p>
+<h2 id="run-more-than-one">একাধিক চালান<a class="headerlink" href="#run-more-than-one" title="Permanent link">&para;</a></h2>
+<p>একটি রানার একবারে একটি কাজ করে। প্রতি মেশিনে একটি করে রেজিস্টার করুন: কয়েকটি মিলে একই প্রোডাক্টে কাজ করতে পারে, আর প্রতিটি চেঞ্জে একবারে কাজ করে একটি।</p>
+<h2 id="keep-it-up-to-date">আপ টু ডেট রাখুন<a class="headerlink" href="#keep-it-up-to-date" title="Permanent link">&para;</a></h2>
+<p>আমরা আপনার Capra আপগ্রেড করলে <strong>অ্যাডমিন</strong> › <strong>রানার</strong> নতুন ভার্সনসহ শুরুর কমান্ড দেখায়। সেটি <code>runner.env</code>-এ বসিয়ে <code>sudo systemctl restart capra-runner</code> চালান। আমাদের আপগ্রেডের সময়টুকু রানার নিজেই অপেক্ষা করে, তাই তাড়াহুড়োর কিছু নেই।</p>
+<h2 id="warehouse-credentials">ওয়্যারহাউস ক্রেডেনশিয়াল<a class="headerlink" href="#warehouse-credentials" title="Permanent link">&para;</a></h2>
+<p>রানার ডেটা প্ল্যাটফর্মের টোকেন বা কি-র পাসফ্রেজ পড়ে নিজের একটি ফাইল থেকে, <code>~/.capra/secrets/&lt;server&gt;-&lt;organization&gt;/&lt;product&gt;.json</code>, মোড 600। <strong>সেটিংস</strong> › <strong>কানেকশন</strong>-এ আপনি যা লেখেন, তা রানারের কাছে পাঠানো হয় না:</p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span><span class="nt">"MOTHERDUCK_TOKEN"</span><span class="p">:</span><span class="w"> </span><span class="s2">"…"</span><span class="p">}</span>
+</code></pre></div>
+<p>Snowflake ব্যবহার করে কি-পেয়ার: <strong>সেটিংস</strong> › <strong>কানেকশন</strong>-এ এই মেশিনে কি-টির পাথ দিন।</p>
+<h2 id="if-the-machine-is-lost">মেশিনটি হারিয়ে গেলে<a class="headerlink" href="#if-the-machine-is-lost" title="Permanent link">&para;</a></h2>
+<p><strong>অ্যাডমিন</strong> › <strong>রানার</strong>-এ সেটির জন্য <strong>বাতিল করুন…</strong> বেছে নিন: তার টোকেন সঙ্গে সঙ্গে অকেজো হয়, আর তার কাজ অন্য রানারে যায়। তারপর ওই মেশিনকে GitHub, Claude আর Codex থেকেও সাইন আউট করান, আর সেখানে কোনো GitHub App-এর কি থাকলে অ্যাপের সেটিংসে নতুন কি বানিয়ে পুরোনোটি মুছে দিন।</p>
+
+
+
+
+
+
+
+  
+  
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  উপরে ফিরে যাও
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <nav class="foot" aria-label="সাইট">
+  <div><strong>Capra</strong><p>কাজ করিয়ে নিন। শেষ কথা থাকুক আপনার।</p></div>
+  
+  <div><strong>শুরু</strong><ul><li><a href="../quick-start/">কুইক স্টার্ট</a></li><li><a href="../how-it-works/">একটি চেঞ্জ কীভাবে এগোয়</a></li><li><a href="../own-lifecycle/">আপনার নিজের লাইফসাইকেল</a></li><li><a href="../data-platform/">ডেটা প্ল্যাটফর্ম</a></li></ul></div>
+  
+  <div><strong>আপনার টিমের জন্য</strong><ul><li><a href="../people/">মানুষজন ও রোল</a></li><li><a href="../sso/">SSO সেটআপ</a></li><li><a href="./">নিজে রানার হোস্ট করা</a></li><li><a href="../../pricing/">দাম</a></li></ul></div>
+  
+  <div><strong>ভরসা ও সাহায্য</strong><ul><li><a href="../what-we-hold/">আমরা কী রাখি</a></li><li><a href="../questions/">প্রশ্নোত্তর</a></li><li><a href="https://github.com/datnguye">GitHub</a></li></ul></div>
+  
+</nav>
+<div class="md-copyright">এই সাইট কোনো কুকি বসায় না, কোনো ট্র্যাকারও নেই। Montserrat ফন্টটি SIL Open Font License-এর আওতায়।</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.tabs", "navigation.tabs.sticky", "navigation.sections", "navigation.indexes", "navigation.top", "content.code.copy", "content.tabs.link", "search.highlight", "search.suggest"], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "\u0995\u09cd\u09b2\u09bf\u09aa\u09ac\u09cb\u09b0\u09cd\u09a1\u09c7 \u0995\u09aa\u09bf \u09b9\u09df\u09c7\u099b\u09c7", "clipboard.copy": "\u0995\u09cd\u09b2\u09bf\u09aa\u09ac\u09cb\u09b0\u09cd\u09a1\u09c7 \u0995\u09aa\u09bf \u0995\u09b0\u09c1\u09a8", "search.result.more.one": "\u098f\u0987 \u09aa\u09c3\u09b7\u09cd\u09a0\u09be\u09af\u09bc \u0986\u09b0\u0993 \u09e7\u099f\u09bf \u0986\u099b\u09c7", "search.result.more.other": "\u098f\u0987 \u09aa\u09c3\u09b7\u09cd\u09a0\u09be\u09af\u09bc \u0986\u09b0\u0993 #\u099f\u09bf \u0986\u099b\u09c7", "search.result.none": "\u0995\u09bf\u099b\u09c1 \u09aa\u09be\u0993\u09df\u09be \u09af\u09be\u09df\u09a8\u09bf", "search.result.one": "\u09e7 \u099f\u09be \u09a1\u0995\u09c1\u09ae\u09c7\u09a8\u09cd\u099f", "search.result.other": "# \u099f\u09be \u09a1\u0995\u09c1\u09ae\u09c7\u09a8\u09cd\u099f", "search.result.placeholder": "\u09b8\u09be\u09b0\u09cd\u099a \u099f\u09be\u0987\u09aa \u0995\u09b0\u09c1\u09a8", "search.result.term.missing": "\u0985\u09a8\u09c1\u09aa\u09b8\u09cd\u09a5\u09bf\u09a4", "select.version": "\u09b8\u0982\u09b8\u09cd\u0995\u09b0\u09a3 \u09a8\u09bf\u09b0\u09cd\u09ac\u09be\u099a\u09a8 \u0995\u09b0\u09c1\u09a3"}, "version": null}</script>
+    
+    
+      <script src="../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="../../../assets/capra.js"></script>
+      
+    
+  </body>
+</html>

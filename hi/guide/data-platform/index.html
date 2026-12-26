@@ -1,0 +1,1277 @@
+
+<!doctype html>
+<html lang="hi" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="dbt प्रोजेक्ट लाएँ या नया शुरू करें: DuckDB, MotherDuck या Snowflake जोड़ें, और SQL से पहले मॉडल मंज़ूर करें।">
+      
+      
+      
+        <link rel="canonical" href="https://getcapra.dev/hi/guide/data-platform/">
+      
+      
+        <link rel="prev" href="../own-lifecycle/">
+      
+      
+        <link rel="next" href="../people/">
+      
+      
+        
+          <link rel="alternate" href="../../../guide/data-platform/" hreflang="en">
+        
+          <link rel="alternate" href="../../../zh/guide/data-platform/" hreflang="zh">
+        
+          <link rel="alternate" href="./" hreflang="hi">
+        
+          <link rel="alternate" href="../../../es/guide/data-platform/" hreflang="es">
+        
+          <link rel="alternate" href="../../../ar/guide/data-platform/" hreflang="ar">
+        
+          <link rel="alternate" href="../../../fr/guide/data-platform/" hreflang="fr">
+        
+          <link rel="alternate" href="../../../bn/guide/data-platform/" hreflang="bn">
+        
+          <link rel="alternate" href="../../../pt/guide/data-platform/" hreflang="pt">
+        
+          <link rel="alternate" href="../../../id/guide/data-platform/" hreflang="id">
+        
+          <link rel="alternate" href="../../../ru/guide/data-platform/" hreflang="ru">
+        
+          <link rel="alternate" href="../../../vi/guide/data-platform/" hreflang="vi">
+        
+      
+      
+      <link rel="icon" href="../../../assets/capra.svg">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>डेटा प्लेटफ़ॉर्म - Capra</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/capra.css">
+    
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+
+
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#f8f7f1">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#13130f">
+<link rel="apple-touch-icon" href="../../../assets/touch-icon.png">
+<meta property="og:site_name" content="Capra">
+<meta property="og:type" content="website">
+<meta property="og:title" content="डेटा प्लेटफ़ॉर्म">
+<meta property="og:description" content="dbt प्रोजेक्ट लाएँ या नया शुरू करें: DuckDB, MotherDuck या Snowflake जोड़ें, और SQL से पहले मॉडल मंज़ूर करें।">
+<meta property="og:url" content="https://getcapra.dev/hi/guide/data-platform/">
+<meta property="og:image" content="https://getcapra.dev/assets/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Capra: Get it built. Keep the say.">
+<meta name="twitter:card" content="summary_large_image">
+
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="capra-light" data-md-color-primary="custom" data-md-color-accent="custom">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#data-platforms" class="md-skip">
+          विषय पर बढ़ें
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+        <aside class="md-banner">
+          <div class="md-banner__inner md-grid md-typeset">
+            
+            साइन अप अभी खुला नहीं है। तब तक <a href="../how-it-works/">देखें कि यह कैसे काम करता है</a>।
+          </div>
+          
+        </aside>
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow md-header--lifted" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="शीर्षक">
+    <a href="../../" title="Capra" class="md-header__button md-logo" aria-label="Capra" data-md-component="logo">
+      
+  <img src="../../../assets/capra.svg" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Capra
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              डेटा प्लेटफ़ॉर्म
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="capra-light" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Switch to dark"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Switch to light"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+      <div class="md-header__option">
+  <div class="md-select">
+    
+    <button class="md-header__button md-icon" aria-label="भाषा चुनें">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m12.87 15.07-2.54-2.51.03-.03A17.5 17.5 0 0 0 14.07 6H17V4h-7V2H8v2H1v2h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2zm-2.62 7 1.62-4.33L19.12 17z"/></svg>
+    </button>
+    <div class="md-select__inner">
+      <ul class="md-select__list">
+        
+          <li class="md-select__item">
+            <a href="../../../guide/data-platform/" hreflang="en" class="md-select__link">
+              English
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="../../../zh/guide/data-platform/" hreflang="zh" class="md-select__link">
+              简体中文
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="./" hreflang="hi" class="md-select__link">
+              हिन्दी
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="../../../es/guide/data-platform/" hreflang="es" class="md-select__link">
+              Español
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="../../../ar/guide/data-platform/" hreflang="ar" class="md-select__link">
+              العربية
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="../../../fr/guide/data-platform/" hreflang="fr" class="md-select__link">
+              Français
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="../../../bn/guide/data-platform/" hreflang="bn" class="md-select__link">
+              বাংলা
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="../../../pt/guide/data-platform/" hreflang="pt" class="md-select__link">
+              Português
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="../../../id/guide/data-platform/" hreflang="id" class="md-select__link">
+              Bahasa Indonesia
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="../../../ru/guide/data-platform/" hreflang="ru" class="md-select__link">
+              Русский
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="../../../vi/guide/data-platform/" hreflang="vi" class="md-select__link">
+              Tiếng Việt
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</div>
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="खोज" placeholder="खोज" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="खोजें">
+        
+        <button type="reset" class="md-search__icon md-icon" title="हटा दें" aria-label="हटा दें" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            खोज शुरू करें
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+    
+      
+<nav class="md-tabs" aria-label="टैब" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../" class="md-tabs__link">
+        
+  
+  
+    
+  
+  होम
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../" class="md-tabs__link">
+          
+  
+  
+    
+  
+  गाइड
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+    
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="नैविगेशन" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../" title="Capra" class="md-nav__button md-logo" aria-label="Capra" data-md-component="logo">
+      
+  <img src="../../../assets/capra.svg" alt="logo">
+
+    </a>
+    Capra
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    होम
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" checked>
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    गाइड
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2" id="__nav_2_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    गाइड
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_2" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_2_2" id="__nav_2_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    शुरू करें
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_2_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    शुरू करें
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../quick-start/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    क्विक स्टार्ट
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../plain-words/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    कोड लिखे बिना
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../how-it-works/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    बदलाव कैसे आगे बढ़ता है
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../own-lifecycle/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    आपका अपना लाइफ़साइकल (AI-DLC)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    डेटा प्लेटफ़ॉर्म
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    डेटा प्लेटफ़ॉर्म
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="विषय - सूची">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      विषय - सूची
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#start-one" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        नया शुरू करें
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#connect-the-warehouse" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        वेयरहाउस जोड़ें
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#if-you-already-have-a-dbt-project" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        अगर आपके पास पहले से dbt प्रोजेक्ट है
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#then-for-each-change" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        फिर, हर बदलाव के लिए
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_3" id="__nav_2_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    अपनी टीम के लिए सेट अप
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    अपनी टीम के लिए सेट अप
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../people/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    लोग और रोल
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../sso/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SSO सेटअप
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../self-hosting/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    अपने रनर खुद चलाना
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../what-we-hold/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    हम क्या रखते हैं
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../questions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    सवाल
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="विषय - सूची">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      विषय - सूची
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#start-one" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        नया शुरू करें
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#connect-the-warehouse" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        वेयरहाउस जोड़ें
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#if-you-already-have-a-dbt-project" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        अगर आपके पास पहले से dbt प्रोजेक्ट है
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#then-for-each-change" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        फिर, हर बदलाव के लिए
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="data-platforms">डेटा प्लेटफ़ॉर्म<a class="headerlink" href="#data-platforms" title="Permanent link">&para;</a></h1>
+<p>उस काम के लिए जिसका अंत dbt मॉडल में होता है। टीम SQL लिखने से पहले तय करती है कि डेटा का मतलब क्या है, क्योंकि चल जाने वाली गलत टेबल, न चलने वाली से बुरी है।</p>
+<h2 id="start-one">नया शुरू करें<a class="headerlink" href="#start-one" title="Permanent link">&para;</a></h2>
+<ol>
+<li><strong>होम</strong> पर <strong>+ नया प्रोडक्ट</strong> चुनें, फिर <strong>डेटा प्लेटफ़ॉर्म (ADLC)</strong> चुनें।</li>
+<li><strong>रेपो</strong> के नीचे <strong>नया रेपो</strong> चुनें, या अपने मौजूदा dbt प्रोजेक्ट के लिए <strong>मौजूदा रेपो</strong>।</li>
+<li>ब्रीफ़ में वह सवाल लिखें जिसका जवाब आप आज नहीं दे पाते। "हर प्रोडक्ट का महीनेवार मार्जिन", "बेहतर रिपोर्टिंग" से कहीं बेहतर है।</li>
+</ol>
+<p>रनर की मशीन पर <code>uv</code>, और Python 3.10 या नया भी चाहिए।</p>
+<h2 id="connect-the-warehouse">वेयरहाउस जोड़ें<a class="headerlink" href="#connect-the-warehouse" title="Permanent link">&para;</a></h2>
+<p><strong>सेटिंग्स</strong> › <strong>कनेक्शन</strong> में <strong>प्रकार</strong> चुनें, भरें, और <strong>कनेक्शन जाँचें</strong> चुनें, फिर <strong>कनेक्ट करें</strong>।</p>
+<table>
+<thead>
+<tr>
+<th>प्रकार</th>
+<th>आप क्या देते हैं</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>DuckDB</strong></td>
+<td>रेपो में एक फ़ाइल; कहीं साइन इन नहीं करना, इसलिए यहीं से शुरू करें</td>
+</tr>
+<tr>
+<td><strong>MotherDuck</strong></td>
+<td>डेटाबेस, dev स्कीमा और एक टोकन</td>
+</tr>
+<tr>
+<td><strong>Snowflake</strong></td>
+<td>अकाउंट, यूज़र, रोल, वेयरहाउस, डेटाबेस, dev स्कीमा, और रनर की मशीन पर private key कहाँ है</td>
+</tr>
+</tbody>
+</table>
+<p>जाँच सिर्फ़ वह परखती है जो आपने टाइप किया। वह वेयरहाउस में साइन इन नहीं करती: यह पहला बिल्ड करता है। रनर को <a href="../self-hosting/#warehouse-credentials">टोकन या पासफ़्रेज़ की अपनी कॉपी</a> भी चाहिए।</p>
+<p>Capra को ऐसा यूज़र दें जो सिर्फ़ एक <strong>डेवलपमेंट</strong> स्कीमा में लिख सके, और कहीं नहीं। टीम वहीं बनाती और टेस्ट करती है, प्रोडक्शन में कभी नहीं।</p>
+<div class="admonition note">
+<p class="admonition-title">DuckDB पर आज़माया हुआ</p>
+<p>हमने पूरे प्रोजेक्ट DuckDB पर चलाए हैं। MotherDuck और Snowflake अभी किसी असली अकाउंट पर आज़माए नहीं गए।</p>
+</div>
+<h2 id="if-you-already-have-a-dbt-project">अगर आपके पास पहले से dbt प्रोजेक्ट है<a class="headerlink" href="#if-you-already-have-a-dbt-project" title="Permanent link">&para;</a></h2>
+<p>पहला बदलाव <strong>इंपोर्ट</strong> होता है। वह कोई मॉडल नहीं बदलता: टीम आपका प्रोजेक्ट पढ़ती है, उसे dev स्कीमा में बिल्ड करती है, और पीछे की ओर चलकर समझती है कि टेबलों का मतलब क्या है।</p>
+<table>
+<thead>
+<tr>
+<th>स्टेज</th>
+<th>आपको मिलता है</th>
+<th>आपसे पूछा जाता है</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>आर्किटेक्चर, टूल्स</td>
+<td>जो मौजूद है, उसका डायग्राम</td>
+<td>हाँ</td>
+</tr>
+<tr>
+<td>फ़िज़िकल, लॉजिकल, कॉन्सेप्ट</td>
+<td>टेबलों के पीछे का मॉडल, हर बार और सरल शब्दों में</td>
+<td>हर एक की पुष्टि</td>
+</tr>
+<tr>
+<td>बेसलाइन</td>
+<td><strong>फ़ाइंडिंग</strong>: छूटे टेस्ट, छूटी keys, आपस में न मिलते नाम</td>
+<td>हर एक को बदलाव के रूप में उठाना, या स्वीकार करना</td>
+</tr>
+</tbody>
+</table>
+<p>फ़ाइंडिंग की उम्मीद रखें। कुछ समय से बढ़ रहे प्रोजेक्ट में आम तौर पर कुछ होती ही हैं।</p>
+<h2 id="then-for-each-change">फिर, हर बदलाव के लिए<a class="headerlink" href="#then-for-each-change" title="Permanent link">&para;</a></h2>
+<p><img alt="आर्किटेक्चर टैब: सोर्स से डैशबोर्ड तक का डायग्राम, draw.io के लिए डाउनलोड करने के बटन के साथ" class="screen for-light" height="751" loading="lazy" src="../../../assets/architecture-light.webp" width="1400" />
+<img alt="आर्किटेक्चर टैब: सोर्स से डैशबोर्ड तक का डायग्राम, draw.io के लिए डाउनलोड करने के बटन के साथ" class="screen for-dark" height="751" loading="lazy" src="../../../assets/architecture-dark.webp" width="1400" /></p>
+<ul>
+<li><strong>आर्किटेक्चर और टूल्स</strong> बताते हैं कि यह कहाँ बैठता है। आज आपके लिए सिर्फ़ ट्रांसफ़ॉर्मेशन बनाया जाता है: इन्जेशन, डैशबोर्ड और ऑर्केस्ट्रेशन डायग्राम में दिखते हैं, बनाए नहीं जाते।</li>
+<li><strong>रिक्वायरमेंट्स, कॉन्सेप्ट, लॉजिकल</strong> कदम-दर-कदम बताते हैं कि एक पंक्ति का मतलब क्या है। यहीं आपका ध्यान काम आता है: यहाँ गलत होना अभी सस्ता है।</li>
+<li><strong>dbt, टेस्ट</strong> उसे लिखते हैं, फिर आपका प्रोजेक्ट पहले और बाद में बिल्ड करके दिखाते हैं कि <a href="../how-it-works/#what-a-data-change-does-to-the-data">डेटा में क्या हिला</a>।</li>
+<li><strong>फ़िज़िकल</strong> बने हुए को तय किए हुए से मिलाता है।</li>
+</ul>
+<p>दिखाने लायक SQL होते ही पुल रिक्वेस्ट खुल जाता है। वह तब मर्ज होता है जब आप मर्ज करें, या अगर आपने इजाज़त दी हो तो गेट के बाद।</p>
+
+
+
+
+
+
+
+  
+  
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  शीर्षभाग पर लौटें
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <nav class="foot" aria-label="साइट">
+  <div><strong>Capra</strong><p>काम करवाएँ। फ़ैसला अपने हाथ रखें।</p></div>
+  
+  <div><strong>शुरू करें</strong><ul><li><a href="../quick-start/">क्विक स्टार्ट</a></li><li><a href="../how-it-works/">बदलाव कैसे आगे बढ़ता है</a></li><li><a href="../own-lifecycle/">आपका अपना लाइफ़साइकल</a></li><li><a href="./">डेटा प्लेटफ़ॉर्म</a></li></ul></div>
+  
+  <div><strong>आपकी टीम के लिए</strong><ul><li><a href="../people/">लोग और रोल</a></li><li><a href="../sso/">SSO सेटअप</a></li><li><a href="../self-hosting/">अपने रनर खुद चलाना</a></li><li><a href="../../pricing/">कीमत</a></li></ul></div>
+  
+  <div><strong>भरोसा और मदद</strong><ul><li><a href="../what-we-hold/">हम क्या रखते हैं</a></li><li><a href="../questions/">सवाल</a></li><li><a href="https://github.com/datnguye">GitHub</a></li></ul></div>
+  
+</nav>
+<div class="md-copyright">यह साइट कोई कुकी नहीं रखती और इसमें कोई ट्रैकर नहीं है। Montserrat, SIL Open Font License के तहत लाइसेंस्ड है।</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.tabs", "navigation.tabs.sticky", "navigation.sections", "navigation.indexes", "navigation.top", "content.code.copy", "content.tabs.link", "search.highlight", "search.suggest"], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "\u0915\u094d\u0932\u093f\u092a\u092c\u094b\u0930\u094d\u0921 \u092a\u0930 \u0915\u0949\u092a\u0940 \u0915\u0930 \u0926\u093f\u092f\u093e \u0917\u092f\u093e", "clipboard.copy": "\u0915\u094d\u0932\u093f\u092a\u092c\u094b\u0930\u094d\u0921 \u092a\u0930 \u0915\u0949\u092a\u0940 \u0915\u0930\u0947\u0902", "search.result.more.one": "1 \u0914\u0930 \u0907\u0938 \u092a\u0943\u0937\u094d\u0920 \u092a\u0930", "search.result.more.other": "# \u0914\u0930 \u0907\u0938 \u092a\u0943\u0937\u094d\u0920 \u092a\u0930", "search.result.none": "\u0915\u094b\u0908 \u092e\u093f\u0932\u093e\u0928 \u0921\u0949\u0915\u094d\u092f\u0942\u092e\u0947\u0902\u091f \u0928\u0939\u0940\u0902", "search.result.one": "1 \u092e\u093f\u0932\u093e\u0928 \u0921\u0949\u0915\u094d\u092f\u0942\u092e\u0947\u0902\u091f", "search.result.other": "# \u092e\u093f\u0932\u093e\u0928 \u0921\u093e\u0915\u094d\u092f\u0942\u092e\u0947\u0902\u091f\u094d\u0938", "search.result.placeholder": "\u0916\u094b\u091c \u0936\u0941\u0930\u0942 \u0915\u0930\u0928\u0947 \u0915\u0947 \u0932\u093f\u090f \u091f\u093e\u0907\u092a \u0915\u0930\u0947\u0902", "search.result.term.missing": "\u095a\u093e\u092f\u092c", "select.version": "\u0935\u0930\u094d\u0936\u0928 \u091a\u0941\u0928\u0947\u0902"}, "version": null}</script>
+    
+    
+      <script src="../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="../../../assets/capra.js"></script>
+      
+    
+  </body>
+</html>

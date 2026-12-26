@@ -1,0 +1,1378 @@
+
+<!doctype html>
+<html lang="fr" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Connectez-vous à Capra avec Entra ID, Okta ou un autre fournisseur d’identité.">
+      
+      
+      
+        <link rel="canonical" href="https://getcapra.dev/fr/guide/sso/">
+      
+      
+        <link rel="prev" href="../people/">
+      
+      
+        <link rel="next" href="../self-hosting/">
+      
+      
+        
+          <link rel="alternate" href="../../../guide/sso/" hreflang="en">
+        
+          <link rel="alternate" href="../../../zh/guide/sso/" hreflang="zh">
+        
+          <link rel="alternate" href="../../../hi/guide/sso/" hreflang="hi">
+        
+          <link rel="alternate" href="../../../es/guide/sso/" hreflang="es">
+        
+          <link rel="alternate" href="../../../ar/guide/sso/" hreflang="ar">
+        
+          <link rel="alternate" href="./" hreflang="fr">
+        
+          <link rel="alternate" href="../../../bn/guide/sso/" hreflang="bn">
+        
+          <link rel="alternate" href="../../../pt/guide/sso/" hreflang="pt">
+        
+          <link rel="alternate" href="../../../id/guide/sso/" hreflang="id">
+        
+          <link rel="alternate" href="../../../ru/guide/sso/" hreflang="ru">
+        
+          <link rel="alternate" href="../../../vi/guide/sso/" hreflang="vi">
+        
+      
+      
+      <link rel="icon" href="../../../assets/capra.svg">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>Configurer le SSO - Capra</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/capra.css">
+    
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+
+
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#f8f7f1">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#13130f">
+<link rel="apple-touch-icon" href="../../../assets/touch-icon.png">
+<meta property="og:site_name" content="Capra">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Configurer le SSO">
+<meta property="og:description" content="Connectez-vous à Capra avec Entra ID, Okta ou un autre fournisseur d’identité.">
+<meta property="og:url" content="https://getcapra.dev/fr/guide/sso/">
+<meta property="og:image" content="https://getcapra.dev/assets/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Capra: Get it built. Keep the say.">
+<meta name="twitter:card" content="summary_large_image">
+
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="capra-light" data-md-color-primary="custom" data-md-color-accent="custom">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#sso-setup" class="md-skip">
+          Aller au contenu
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+        <aside class="md-banner">
+          <div class="md-banner__inner md-grid md-typeset">
+            
+            Les inscriptions ne sont pas encore ouvertes. En attendant, <a href="../how-it-works/">voyez comment ça marche</a>.
+          </div>
+          
+        </aside>
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow md-header--lifted" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="En-tête">
+    <a href="../../" title="Capra" class="md-header__button md-logo" aria-label="Capra" data-md-component="logo">
+      
+  <img src="../../../assets/capra.svg" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Capra
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Configurer le SSO
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="capra-light" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Switch to dark"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Switch to light"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+      <div class="md-header__option">
+  <div class="md-select">
+    
+    <button class="md-header__button md-icon" aria-label="Sélectionner la langue">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m12.87 15.07-2.54-2.51.03-.03A17.5 17.5 0 0 0 14.07 6H17V4h-7V2H8v2H1v2h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2zm-2.62 7 1.62-4.33L19.12 17z"/></svg>
+    </button>
+    <div class="md-select__inner">
+      <ul class="md-select__list">
+        
+          <li class="md-select__item">
+            <a href="../../../guide/sso/" hreflang="en" class="md-select__link">
+              English
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="../../../zh/guide/sso/" hreflang="zh" class="md-select__link">
+              简体中文
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="../../../hi/guide/sso/" hreflang="hi" class="md-select__link">
+              हिन्दी
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="../../../es/guide/sso/" hreflang="es" class="md-select__link">
+              Español
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="../../../ar/guide/sso/" hreflang="ar" class="md-select__link">
+              العربية
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="./" hreflang="fr" class="md-select__link">
+              Français
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="../../../bn/guide/sso/" hreflang="bn" class="md-select__link">
+              বাংলা
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="../../../pt/guide/sso/" hreflang="pt" class="md-select__link">
+              Português
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="../../../id/guide/sso/" hreflang="id" class="md-select__link">
+              Bahasa Indonesia
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="../../../ru/guide/sso/" hreflang="ru" class="md-select__link">
+              Русский
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="../../../vi/guide/sso/" hreflang="vi" class="md-select__link">
+              Tiếng Việt
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</div>
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Rechercher" placeholder="Rechercher" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Recherche">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Effacer" aria-label="Effacer" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initialisation de la recherche
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+    
+      
+<nav class="md-tabs" aria-label="Onglets" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Accueil
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Guide
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+    
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../" title="Capra" class="md-nav__button md-logo" aria-label="Capra" data-md-component="logo">
+      
+  <img src="../../../assets/capra.svg" alt="logo">
+
+    </a>
+    Capra
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Accueil
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" checked>
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Guide
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2" id="__nav_2_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Guide
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_2" id="__nav_2_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Démarrer
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Démarrer
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../quick-start/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Démarrage rapide
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../plain-words/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sans écrire de code
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../how-it-works/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Le parcours d’un changement
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../own-lifecycle/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Votre propre cycle de vie (AI-DLC)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../data-platform/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Plateformes de données
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_3" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_2_3" id="__nav_2_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Préparer pour votre équipe
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_3_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_2_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Préparer pour votre équipe
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../people/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Personnes et rôles
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Configurer le SSO
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Configurer le SSO
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table des matières">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table des matières
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-register-capra-with-your-provider" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Enregistrez Capra auprès de votre fournisseur
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-send-us-the-details" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Envoyez-nous les informations
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-try-it-then-turn-passwords-off" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Essayez, puis coupez les mots de passe
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-let-your-provider-add-and-remove-people" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Laissez votre fournisseur ajouter et retirer les personnes
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#when-someone-leaves" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Quand quelqu’un part
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#if-sign-in-fails" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Si la connexion échoue
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../self-hosting/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Héberger ses runners
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../what-we-hold/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ce que nous conservons
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../questions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Questions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table des matières">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table des matières
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-register-capra-with-your-provider" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Enregistrez Capra auprès de votre fournisseur
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-send-us-the-details" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Envoyez-nous les informations
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-try-it-then-turn-passwords-off" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Essayez, puis coupez les mots de passe
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-let-your-provider-add-and-remove-people" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Laissez votre fournisseur ajouter et retirer les personnes
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#when-someone-leaves" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Quand quelqu’un part
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#if-sign-in-fails" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Si la connexion échoue
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="sso-setup">Configurer le SSO<a class="headerlink" href="#sso-setup" title="Permanent link">&para;</a></h1>
+<p>Laissez vos équipes se connecter à Capra avec votre fournisseur d’identité. Capra parle <strong>OpenID Connect</strong> : Microsoft Entra ID, Okta, Google Workspace, Auth0 et Keycloak fonctionnent donc tous. Il ne parle pas SAML.</p>
+<p>Le SSO est inclus dans <strong>Business</strong> et <strong>BYOC</strong>, qui ont leur propre serveur, et prend à peu près le temps d’enregistrer une application chez votre fournisseur. Avec Free et Team, on se connecte avec Google, GitHub ou un mot de passe.</p>
+<p>Comment il se comporte :</p>
+<ul>
+<li><strong>Il faut toujours une invitation.</strong> Le SSO prouve qui est la personne ; un admin décide si elle entre, ou <a href="#4-let-your-provider-add-and-remove-people">votre fournisseur l’ajoute</a>.</li>
+<li><strong>La première connexion retrouve l’invitation</strong> grâce à son e-mail vérifié. Ensuite, Capra reconnaît la personne à l’identifiant propre au fournisseur, une adresse e-mail modifiée ne pose donc aucun problème.</li>
+<li><strong>La MFA est l’affaire de votre fournisseur</strong>, comme toutes les autres règles de connexion que vous y avez.</li>
+</ul>
+<h2 id="1-register-capra-with-your-provider">1. Enregistrez Capra auprès de votre fournisseur<a class="headerlink" href="#1-register-capra-with-your-provider" title="Permanent link">&para;</a></h2>
+<p>Créez une <strong>application web</strong> avec cette adresse de redirection, en utilisant l’adresse de votre Capra :</p>
+<div class="highlight"><pre><span></span><code>https://&lt;your Capra&gt;/api/signin/sso/callback
+</code></pre></div>
+<div class="tabbed-set tabbed-alternate" data-tabs="1:5"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><input id="__tabbed_1_2" name="__tabbed_1" type="radio" /><input id="__tabbed_1_3" name="__tabbed_1" type="radio" /><input id="__tabbed_1_4" name="__tabbed_1" type="radio" /><input id="__tabbed_1_5" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="__tabbed_1_1">Microsoft Entra ID</label><label for="__tabbed_1_2">Okta</label><label for="__tabbed_1_3">Google Workspace</label><label for="__tabbed_1_4">Auth0</label><label for="__tabbed_1_5">Keycloak</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<ol>
+<li>Dans <strong>App registrations</strong>, choisissez <strong>New registration</strong>.</li>
+<li>Pour les comptes pris en charge, choisissez <strong>this organizational directory only</strong>.</li>
+<li>Ajoutez l’adresse de redirection, avec <strong>Web</strong> comme plateforme.</li>
+<li>Sous <strong>Certificates &amp; secrets</strong>, créez un secret client et copiez sa <strong>value</strong>.</li>
+<li>Sous <strong>Token configuration</strong>, ajoutez la revendication facultative <code>email</code> au jeton d’identité.</li>
+</ol>
+<p>L’émetteur est <code>https://login.microsoftonline.com/&lt;tenant ID&gt;/v2.0</code>. Utilisez votre propre identifiant de locataire : <code>common</code> et <code>organizations</code> sont refusés.</p>
+<p>Entra n’indique pas toujours si un e-mail est vérifié. Dites-nous que vous utilisez Entra, et nous réglons Capra pour faire confiance aux adresses fournies par votre annuaire. Ce n’est sûr qu’avec un enregistrement à locataire unique, où ce sont vos propres admins qui les contrôlent.</p>
+</div>
+<div class="tabbed-block">
+<ol>
+<li>Créez une intégration d’application <strong>OIDC</strong> de type <strong>Web Application</strong>.</li>
+<li>Gardez <strong>Authorization Code</strong> comme seul type d’autorisation.</li>
+<li>Ajoutez l’adresse de redirection, et affectez les personnes autorisées à utiliser Capra.</li>
+</ol>
+<p>L’émetteur est <code>https://&lt;your org&gt;.okta.com</code>.</p>
+</div>
+<div class="tabbed-block">
+<ol>
+<li>Dans la console Google Cloud, réglez l’audience de l’écran de consentement sur <strong>Internal</strong>.</li>
+<li>Créez un <strong>OAuth client ID</strong> de type <strong>Web application</strong>.</li>
+<li>Ajoutez l’adresse de redirection sous <strong>Authorized redirect URIs</strong>.</li>
+</ol>
+<p>L’émetteur est <code>https://accounts.google.com</code>.</p>
+</div>
+<div class="tabbed-block">
+<ol>
+<li>Créez une <strong>Regular Web Application</strong>.</li>
+<li>Ajoutez l’adresse de redirection sous <strong>Allowed Callback URLs</strong>.</li>
+</ol>
+<p>L’émetteur est <code>https://&lt;your tenant&gt;.auth0.com/</code>, <strong>avec</strong> la barre oblique à la fin.</p>
+</div>
+<div class="tabbed-block">
+<ol>
+<li>Dans votre realm, créez un client <strong>OpenID Connect</strong> avec l’authentification du client activée.</li>
+<li>Ajoutez l’adresse de redirection sous <strong>Valid redirect URIs</strong>.</li>
+</ol>
+<p>L’émetteur est <code>https://&lt;host&gt;/realms/&lt;realm&gt;</code>. Les personnes doivent avoir <em>Email verified</em> coché sur leur compte Keycloak.</p>
+</div>
+</div>
+</div>
+<h2 id="2-send-us-the-details">2. Envoyez-nous les informations<a class="headerlink" href="#2-send-us-the-details" title="Permanent link">&para;</a></h2>
+<p>Envoyez-les-nous par un canal de confiance, comme un coffre-fort partagé. Nous activons le SSO et vous prévenons quand c’est prêt.</p>
+<ul>
+<li>l’adresse de l’émetteur</li>
+<li>l’identifiant client</li>
+<li>le secret client, et sa date d’expiration</li>
+</ul>
+<h2 id="3-try-it-then-turn-passwords-off">3. Essayez, puis coupez les mots de passe<a class="headerlink" href="#3-try-it-then-turn-passwords-off" title="Permanent link">&para;</a></h2>
+<ol>
+<li>Dans <strong>Admin</strong> › <strong>Personnes</strong>, invitez un collègue avec l’adresse e-mail que votre fournisseur a pour lui.</li>
+<li>Demandez-lui de choisir <strong>Continuer avec SSO</strong> sur la page de connexion. Sa ligne indique alors <em>Actif</em>.</li>
+<li>Déconnectez-vous et reconnectez-vous vous-même avec le SSO. Capra vous reconnaît au même e-mail.</li>
+<li>Une fois qu’un admin s’est connecté par le SSO, demandez-nous d’en faire la seule entrée. Les règles de votre fournisseur, MFA comprise, sont alors le seul passage.</li>
+</ol>
+<p>Renouvelez le secret client avant son expiration, et envoyez-nous le nouveau. Si le SSO bloque un jour tout le monde, écrivez-nous : nous pouvons réactiver les mots de passe.</p>
+<h2 id="4-let-your-provider-add-and-remove-people">4. Laissez votre fournisseur ajouter et retirer les personnes<a class="headerlink" href="#4-let-your-provider-add-and-remove-people" title="Permanent link">&para;</a></h2>
+<p>Cette étape est facultative. Avec <strong>SCIM</strong> activé, affecter quelqu’un à Capra chez votre fournisseur l’invite, et le désaffecter ou le désactiver le désactive dans Capra : il sort de votre organisation, et ses postes reviennent à des agents.</p>
+<p>Dans <strong>Admin</strong> › <strong>Personnes</strong>, sous <strong>Provisionnement (SCIM)</strong>, choisissez <strong>Activer</strong>. Copiez l’adresse et le token. Le token ne s’affiche qu’une fois ; si vous le perdez, <strong>Remplacer le token…</strong> en crée un autre.</p>
+<div class="tabbed-set tabbed-alternate" data-tabs="2:2"><input checked="checked" id="__tabbed_2_1" name="__tabbed_2" type="radio" /><input id="__tabbed_2_2" name="__tabbed_2" type="radio" /><div class="tabbed-labels"><label for="__tabbed_2_1">Microsoft Entra ID</label><label for="__tabbed_2_2">Okta</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<ol>
+<li>Dans <strong>Enterprise apps</strong>, ouvrez votre application Capra, ou créez-en une avec <strong>Create your own application</strong> et <em>integrate any other application you don't find in the gallery</em>.</li>
+<li>Sous <strong>Provisioning</strong>, choisissez <strong>New configuration</strong>. Collez l’adresse dans <strong>Tenant URL</strong> et le token dans <strong>Secret token</strong>.</li>
+<li>Choisissez <strong>Test connection</strong>, puis <strong>Create</strong>.</li>
+<li>Sous <strong>Attribute mapping</strong>, désactivez le mappage pour les <strong>groups</strong> : Capra n’en a pas. Dans celui des utilisateurs, gardez <code>userName</code>, <code>active</code>, <code>displayName</code> et <code>emails[type eq "work"].value</code>. Le dernier doit être l’adresse que le SSO envoie.</li>
+<li>Affectez les personnes sous <strong>Users and groups</strong>, puis choisissez <strong>Start provisioning</strong>.</li>
+</ol>
+<p>Entra synchronise environ toutes les 40 minutes. <strong>Provision on demand</strong> traite une personne immédiatement.</p>
+</div>
+<div class="tabbed-block">
+<ol>
+<li>Ouvrez l’onglet <strong>General</strong> de votre application Capra et, sous <strong>App Settings</strong>, réglez <strong>Provisioning</strong> sur <strong>SCIM</strong>. Si votre application ne le propose pas, ce qui arrive avec certaines applications OIDC, ajoutez une seconde application du catalogue, <strong>SCIM 2.0 Test App (Header Auth)</strong>, et affectez les mêmes personnes aux deux.</li>
+<li>Sous <strong>Provisioning</strong> › <strong>Integration</strong>, collez l’adresse dans <strong>SCIM connector base URL</strong>, avec <code>userName</code> comme identifiant unique.</li>
+<li>Cochez <strong>Push New Users</strong> et <strong>Push Profile Updates</strong>. Laissez <strong>Push Groups</strong> décoché : Capra n’en a pas.</li>
+<li>Choisissez <strong>HTTP Header</strong> et collez le token.</li>
+<li>Sous <strong>To App</strong>, activez <strong>Create Users</strong>, <strong>Update User Attributes</strong> et <strong>Deactivate Users</strong>, puis affectez les personnes.</li>
+</ol>
+</div>
+</div>
+</div>
+<p>Ce que votre fournisseur peut faire ou non :</p>
+<ul>
+<li><strong>Les nouvelles personnes ne sont sur aucun produit.</strong> Mettez-les sur un produit dans <strong>Gérer…</strong>, puis donnez-leur un poste.</li>
+<li><strong>Les personnes déjà dans Capra sont reliées</strong>, et non doublées, quand le <code>userName</code> de votre fournisseur est l’e-mail que Capra a pour elles.</li>
+<li><strong>Il ne nomme personne Admin</strong>, et ne désactive jamais votre dernier. Un Admin qu’il a désactivé ne revient que lorsqu’un autre Admin le réactive.</li>
+<li><strong>Qui vous désactivez dans Capra reste dehors</strong>, quoi que dise votre fournisseur, tant que vous ne le réactivez pas.</li>
+<li><strong>Un e-mail change</strong> une fois que la personne a rejoint, ou tant qu’elle n’est encore sur aucun produit. Sinon le changement est refusé, pour que personne n’hérite de l’accès d’un autre.</li>
+</ul>
+<h2 id="when-someone-leaves">Quand quelqu’un part<a class="headerlink" href="#when-someone-leaves" title="Permanent link">&para;</a></h2>
+<p>Avec SCIM activé, désaffectez ou désactivez la personne chez votre fournisseur. Capra met fin à son accès dès que votre fournisseur le signale.</p>
+<p>Sans SCIM, la désactiver là-bas bloque la prochaine connexion, mais une session Capra dure jusqu’à 12 heures. Pour y mettre fin tout de suite, utilisez <strong>Admin</strong> › <strong>Personnes</strong> › <strong>Gérer…</strong> › <strong>Désactiver…</strong>.</p>
+<h2 id="if-sign-in-fails">Si la connexion échoue<a class="headerlink" href="#if-sign-in-fails" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>La page de connexion dit</th>
+<th>Pourquoi</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><em>Ici, l’inscription se fait sur invitation</em></td>
+<td>Personne n’a invité cet e-mail. Invitez-le, ou vérifiez quelle adresse votre fournisseur envoie.</td>
+</tr>
+<tr>
+<td><em>Ce compte n’a pas d’adresse e-mail confirmée</em></td>
+<td>Le jeton n’a pas d’<code>email</code>, ou n’indique pas qu’il est vérifié. Avec Entra, voyez la remarque ci-dessus.</td>
+</tr>
+<tr>
+<td><em>La connexion n’a pas abouti</em></td>
+<td>Recommencez depuis la page de connexion ; elle attend 10 minutes. Si l’échec persiste, vérifiez que l’adresse de redirection correspond et que le secret client n’a pas expiré, puis écrivez-nous : notre journal a la raison exacte.</td>
+</tr>
+</tbody>
+</table>
+<p>Si votre fournisseur attribue à quelqu’un une nouvelle identité avec le même e-mail, par exemple après la recréation de son compte, la personne se connecte normalement : Capra la retrouve par cet e-mail. Si l’e-mail a changé aussi, invitez le nouveau.</p>
+<p>Les connexions et ce que votre fournisseur a modifié par SCIM figurent dans <strong>Admin</strong> › <strong>Journal d’audit</strong>.</p>
+
+
+
+
+
+
+
+  
+  
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Retour en haut de la page
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <nav class="foot" aria-label="Site">
+  <div><strong>Capra</strong><p>Faites construire. Gardez la main.</p></div>
+  
+  <div><strong>Démarrer</strong><ul><li><a href="../quick-start/">Démarrage rapide</a></li><li><a href="../how-it-works/">Le parcours d’un changement</a></li><li><a href="../own-lifecycle/">Votre propre cycle de vie</a></li><li><a href="../data-platform/">Plateformes de données</a></li></ul></div>
+  
+  <div><strong>Pour votre équipe</strong><ul><li><a href="../people/">Personnes et rôles</a></li><li><a href="./">Configurer le SSO</a></li><li><a href="../self-hosting/">Héberger ses runners</a></li><li><a href="../../pricing/">Tarifs</a></li></ul></div>
+  
+  <div><strong>Confiance et aide</strong><ul><li><a href="../what-we-hold/">Ce que nous conservons</a></li><li><a href="../questions/">Questions</a></li><li><a href="https://github.com/datnguye">GitHub</a></li></ul></div>
+  
+</nav>
+<div class="md-copyright">Ce site ne dépose aucun cookie et n’a aucun traceur. Montserrat est distribuée sous la SIL Open Font License.</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.tabs", "navigation.tabs.sticky", "navigation.sections", "navigation.indexes", "navigation.top", "content.code.copy", "content.tabs.link", "search.highlight", "search.suggest"], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copi\u00e9 dans le presse-papier", "clipboard.copy": "Copier dans le presse-papier", "search.result.more.one": "1 de plus sur cette page", "search.result.more.other": "# de plus sur cette page", "search.result.none": "Aucun document trouv\u00e9", "search.result.one": "1 document trouv\u00e9", "search.result.other": "# documents trouv\u00e9s", "search.result.placeholder": "Taper pour d\u00e9marrer la recherche", "search.result.term.missing": "Non trouv\u00e9", "select.version": "S\u00e9lectionner la version"}, "version": null}</script>
+    
+    
+      <script src="../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="../../../assets/capra.js"></script>
+      
+    
+  </body>
+</html>

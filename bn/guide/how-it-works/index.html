@@ -1,0 +1,1489 @@
+
+<!doctype html>
+<html lang="bn" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="প্রতিটি চেঞ্জ কোন কোন ধাপ পেরোয়, কে সেগুলোর কাজ করে, আর কখন আপনাকে জিজ্ঞেস করা হয়।">
+      
+      
+      
+        <link rel="canonical" href="https://getcapra.dev/bn/guide/how-it-works/">
+      
+      
+        <link rel="prev" href="../plain-words/">
+      
+      
+        <link rel="next" href="../own-lifecycle/">
+      
+      
+        
+          <link rel="alternate" href="../../../guide/how-it-works/" hreflang="en">
+        
+          <link rel="alternate" href="../../../zh/guide/how-it-works/" hreflang="zh">
+        
+          <link rel="alternate" href="../../../hi/guide/how-it-works/" hreflang="hi">
+        
+          <link rel="alternate" href="../../../es/guide/how-it-works/" hreflang="es">
+        
+          <link rel="alternate" href="../../../ar/guide/how-it-works/" hreflang="ar">
+        
+          <link rel="alternate" href="../../../fr/guide/how-it-works/" hreflang="fr">
+        
+          <link rel="alternate" href="./" hreflang="bn">
+        
+          <link rel="alternate" href="../../../pt/guide/how-it-works/" hreflang="pt">
+        
+          <link rel="alternate" href="../../../id/guide/how-it-works/" hreflang="id">
+        
+          <link rel="alternate" href="../../../ru/guide/how-it-works/" hreflang="ru">
+        
+          <link rel="alternate" href="../../../vi/guide/how-it-works/" hreflang="vi">
+        
+      
+      
+      <link rel="icon" href="../../../assets/capra.svg">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>একটি চেঞ্জ কীভাবে এগোয় - Capra</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/capra.css">
+    
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+
+
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#f8f7f1">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#13130f">
+<link rel="apple-touch-icon" href="../../../assets/touch-icon.png">
+<meta property="og:site_name" content="Capra">
+<meta property="og:type" content="website">
+<meta property="og:title" content="একটি চেঞ্জ কীভাবে এগোয়">
+<meta property="og:description" content="প্রতিটি চেঞ্জ কোন কোন ধাপ পেরোয়, কে সেগুলোর কাজ করে, আর কখন আপনাকে জিজ্ঞেস করা হয়।">
+<meta property="og:url" content="https://getcapra.dev/bn/guide/how-it-works/">
+<meta property="og:image" content="https://getcapra.dev/assets/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Capra: Get it built. Keep the say.">
+<meta name="twitter:card" content="summary_large_image">
+
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="capra-light" data-md-color-primary="custom" data-md-color-accent="custom">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#how-a-change-moves" class="md-skip">
+          কনটেন্টে যান
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+        <aside class="md-banner">
+          <div class="md-banner__inner md-grid md-typeset">
+            
+            সাইন আপ এখনো খোলেনি। ততদিন <a href="./">দেখে নিন এটি কীভাবে কাজ করে</a>।
+          </div>
+          
+        </aside>
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow md-header--lifted" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="হেডার">
+    <a href="../../" title="Capra" class="md-header__button md-logo" aria-label="Capra" data-md-component="logo">
+      
+  <img src="../../../assets/capra.svg" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Capra
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              একটি চেঞ্জ কীভাবে এগোয়
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="capra-light" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Switch to dark"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Switch to light"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+      <div class="md-header__option">
+  <div class="md-select">
+    
+    <button class="md-header__button md-icon" aria-label="ভাষা নির্বাচন করুণ">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m12.87 15.07-2.54-2.51.03-.03A17.5 17.5 0 0 0 14.07 6H17V4h-7V2H8v2H1v2h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2zm-2.62 7 1.62-4.33L19.12 17z"/></svg>
+    </button>
+    <div class="md-select__inner">
+      <ul class="md-select__list">
+        
+          <li class="md-select__item">
+            <a href="../../../guide/how-it-works/" hreflang="en" class="md-select__link">
+              English
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="../../../zh/guide/how-it-works/" hreflang="zh" class="md-select__link">
+              简体中文
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="../../../hi/guide/how-it-works/" hreflang="hi" class="md-select__link">
+              हिन्दी
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="../../../es/guide/how-it-works/" hreflang="es" class="md-select__link">
+              Español
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="../../../ar/guide/how-it-works/" hreflang="ar" class="md-select__link">
+              العربية
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="../../../fr/guide/how-it-works/" hreflang="fr" class="md-select__link">
+              Français
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="./" hreflang="bn" class="md-select__link">
+              বাংলা
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="../../../pt/guide/how-it-works/" hreflang="pt" class="md-select__link">
+              Português
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="../../../id/guide/how-it-works/" hreflang="id" class="md-select__link">
+              Bahasa Indonesia
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="../../../ru/guide/how-it-works/" hreflang="ru" class="md-select__link">
+              Русский
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="../../../vi/guide/how-it-works/" hreflang="vi" class="md-select__link">
+              Tiếng Việt
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</div>
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="অনুসন্ধান করুন" placeholder="অনুসন্ধান করুন" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="অনুসন্ধান করুন">
+        
+        <button type="reset" class="md-search__icon md-icon" title="রিসেট" aria-label="রিসেট" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            অনুসন্ধান শুরু করা হচ্ছে
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+    
+      
+<nav class="md-tabs" aria-label="ট্যাব" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../" class="md-tabs__link">
+        
+  
+  
+    
+  
+  হোম
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../" class="md-tabs__link">
+          
+  
+  
+    
+  
+  গাইড
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+    
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="ন্যাভিগেশন" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../" title="Capra" class="md-nav__button md-logo" aria-label="Capra" data-md-component="logo">
+      
+  <img src="../../../assets/capra.svg" alt="logo">
+
+    </a>
+    Capra
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    হোম
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" checked>
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    গাইড
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2" id="__nav_2_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    গাইড
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_2" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_2_2" id="__nav_2_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    শুরু
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_2_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    শুরু
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../quick-start/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    কুইক স্টার্ট
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../plain-words/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    কোড না লিখে
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    একটি চেঞ্জ কীভাবে এগোয়
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    একটি চেঞ্জ কীভাবে এগোয়
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="সূচি তালিকা">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      সূচি তালিকা
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#before-anything-is-built" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        কিছু বানানোর আগে
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-a-data-change-does-to-the-data" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ডেটার চেঞ্জ ডেটার কী করে
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#why-it-was-decided" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        কেন সিদ্ধান্তটি হলো
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#before-a-software-release" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        সফটওয়্যার রিলিজের আগে
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#when-you-are-asked" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        কখন আপনাকে জিজ্ঞেস করা হয়
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-agents-can-and-cant-do" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        এজেন্টরা কী পারে আর কী পারে না
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-it-costs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        খরচ কত
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../own-lifecycle/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    আপনার নিজের লাইফসাইকেল (AI-DLC)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../data-platform/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ডেটা প্ল্যাটফর্ম
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_3" id="__nav_2_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    আপনার টিমের জন্য সাজান
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    আপনার টিমের জন্য সাজান
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../people/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    মানুষজন ও রোল
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../sso/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SSO সেটআপ
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../self-hosting/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    নিজে রানার হোস্ট করা
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../what-we-hold/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    আমরা কী রাখি
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../questions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    প্রশ্নোত্তর
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="সূচি তালিকা">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      সূচি তালিকা
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#before-anything-is-built" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        কিছু বানানোর আগে
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-a-data-change-does-to-the-data" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ডেটার চেঞ্জ ডেটার কী করে
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#why-it-was-decided" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        কেন সিদ্ধান্তটি হলো
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#before-a-software-release" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        সফটওয়্যার রিলিজের আগে
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#when-you-are-asked" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        কখন আপনাকে জিজ্ঞেস করা হয়
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-agents-can-and-cant-do" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        এজেন্টরা কী পারে আর কী পারে না
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-it-costs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        খরচ কত
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="how-a-change-moves">একটি চেঞ্জ কীভাবে এগোয়<a class="headerlink" href="#how-a-change-moves" title="Permanent link">&para;</a></h1>
+<p>প্রতিটি চেঞ্জ একই ধাপগুলো পেরোয়, একই ক্রমে। কিছু ধাপ শেষ হয় একটি <strong>গেটে</strong>, যেখানে ফলাফল সম্মতির অপেক্ষায় থাকে।</p>
+<div class="tabbed-set tabbed-alternate" data-tabs="1:3"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><input id="__tabbed_1_2" name="__tabbed_1" type="radio" /><input id="__tabbed_1_3" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="__tabbed_1_1">সফটওয়্যার</label><label for="__tabbed_1_2">ডেটা প্ল্যাটফর্ম</label><label for="__tabbed_1_3">আপনার নিজের</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<table>
+<thead>
+<tr>
+<th>ধাপ</th>
+<th>কে</th>
+<th>গেট, শুরু থেকে যেমন</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>প্ল্যান</td>
+<td>প্রোডাক্ট ওনার</td>
+<td>প্রোডাক্ট ওনার ঠিক করেন</td>
+</tr>
+<tr>
+<td>স্পেক</td>
+<td>আর্কিটেক্ট</td>
+<td>প্রোডাক্ট ওনার ঠিক করেন</td>
+</tr>
+<tr>
+<td>সম্ভাব্যতা</td>
+<td>টেকনিক্যাল লিড</td>
+<td>তিনি আর প্রোডাক্ট ওনার একমত হলে <strong>আপনাকে জিজ্ঞেস করে</strong></td>
+</tr>
+<tr>
+<td>মকআপ</td>
+<td>ডিজাইনার</td>
+<td><strong>আপনাকে জিজ্ঞেস করে</strong>; চেঞ্জটি কারও চোখে পড়ার না হলে বাদ যায়</td>
+</tr>
+<tr>
+<td>বিল্ড</td>
+<td>ডেভেলপার</td>
+<td></td>
+</tr>
+<tr>
+<td>টেস্ট</td>
+<td>টেস্টার</td>
+<td></td>
+</tr>
+<tr>
+<td>রিভিউ</td>
+<td>রিভিউয়ার</td>
+<td>প্রোডাক্ট ওনার ঠিক করেন</td>
+</tr>
+<tr>
+<td>ডকস</td>
+<td>লাইব্রেরিয়ান</td>
+<td></td>
+</tr>
+<tr>
+<td>সিকিউরিটি রিভিউ</td>
+<td>সিকিউরিটি ইঞ্জিনিয়ার</td>
+<td>কিছু বাকি না থাকলে প্রোডাক্ট ওনার ঠিক করেন</td>
+</tr>
+<tr>
+<td>শিপড</td>
+<td>প্রোডাক্ট ওনার</td>
+<td>রিলিজ গেটে <strong>আপনাকে জিজ্ঞেস করে</strong></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="tabbed-block">
+<table>
+<thead>
+<tr>
+<th>ধাপ</th>
+<th>কে</th>
+<th>গেট, শুরু থেকে যেমন</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>প্ল্যান</td>
+<td>প্রোডাক্ট ওনার</td>
+<td>প্রোডাক্ট ওনার ঠিক করেন</td>
+</tr>
+<tr>
+<td>আর্কিটেকচার</td>
+<td>আর্কিটেক্ট</td>
+<td><strong>আপনাকে জিজ্ঞেস করে</strong></td>
+</tr>
+<tr>
+<td>টুলস</td>
+<td>আর্কিটেক্ট</td>
+<td><strong>আপনাকে জিজ্ঞেস করে</strong></td>
+</tr>
+<tr>
+<td>রিকোয়ারমেন্ট</td>
+<td>অ্যানালিস্ট</td>
+<td><strong>আপনাকে জিজ্ঞেস করে</strong></td>
+</tr>
+<tr>
+<td>কনসেপ্ট</td>
+<td>মডেলার</td>
+<td><strong>আপনাকে জিজ্ঞেস করে</strong></td>
+</tr>
+<tr>
+<td>লজিক্যাল</td>
+<td>মডেলার</td>
+<td><strong>আপনাকে জিজ্ঞেস করে</strong></td>
+</tr>
+<tr>
+<td>সম্ভাব্যতা</td>
+<td>টেকনিক্যাল লিড</td>
+<td>একমত হলে প্রোডাক্ট ওনার ঠিক করেন</td>
+</tr>
+<tr>
+<td>dbt</td>
+<td>অ্যানালিটিক্স ইঞ্জিনিয়ার</td>
+<td></td>
+</tr>
+<tr>
+<td>টেস্ট</td>
+<td>টেস্টার</td>
+<td>প্রোডাক্ট ওনার ঠিক করেন; কোনো মডেল ভাঙলে <strong>আপনাকে জিজ্ঞেস করে</strong></td>
+</tr>
+<tr>
+<td>ফিজিক্যাল</td>
+<td>অ্যানালিটিক্স ইঞ্জিনিয়ার</td>
+<td>প্রোডাক্ট ওনার ঠিক করেন</td>
+</tr>
+<tr>
+<td>রিভিউ</td>
+<td>রিভিউয়ার</td>
+<td>প্রোডাক্ট ওনার ঠিক করেন</td>
+</tr>
+<tr>
+<td>ডকস</td>
+<td>লাইব্রেরিয়ান</td>
+<td></td>
+</tr>
+<tr>
+<td>মার্জড</td>
+<td>প্রোডাক্ট ওনার</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="tabbed-block">
+<table>
+<thead>
+<tr>
+<th>ধাপ</th>
+<th>কে</th>
+<th>গেট</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>প্ল্যান</td>
+<td>প্রোডাক্ট ওনার</td>
+<td></td>
+</tr>
+<tr>
+<td>আপনার নাম দেওয়া 1 থেকে 10টি ধাপ</td>
+<td>আপনি যাঁর নাম দেন</td>
+<td>কেউ না, <strong>আপনি</strong>, বা প্রোডাক্ট ওনার</td>
+</tr>
+<tr>
+<td>সম্পন্ন</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>দেখুন <a href="../own-lifecycle/">আপনার নিজের লাইফসাইকেল (AI-DLC)</a>।</p>
+</div>
+</div>
+</div>
+<p>কোন গেটে কে সিদ্ধান্ত নেবেন, তা বদলান <strong>সেটিংস</strong> › <strong>কাজের ধরন</strong>-এ, আর ধাপগুলো বদলান <strong>সেটিংস</strong> › <strong>লাইফসাইকেল</strong>-এ।</p>
+<h2 id="before-anything-is-built">কিছু বানানোর আগে<a class="headerlink" href="#before-anything-is-built" title="Permanent link">&para;</a></h2>
+<p><strong>টেকনিক্যাল লিড</strong> স্পেকটি পড়ে খুঁটিয়ে দেখেন। স্পেকে চাওয়া প্রতিটি জিনিসের জন্য তিনি আপনার কোড দেখে বলেন: সম্ভব, ব্যয়বহুল, নাকি অসম্ভব, আর কীভাবে বুঝলেন। তারপর ব্যয়বহুল আর অসম্ভবগুলো নিয়ে প্রোডাক্ট ওনারের সঙ্গে বসেন, বিকল্পগুলো আর তাদের সুবিধা-অসুবিধাসহ।</p>
+<ul>
+<li>যা বদলাতে দুজনে একমত হন, তা স্পেক-লেখকের কাছে ফেরত যায়।</li>
+<li>যা আওতা বদলে দেবে, টাকা খরচ করাবে বা কোনো সীমাবদ্ধতা ভাঙবে, তা আপনার কাছে আসে।</li>
+<li>কিছু আর খোলা না থাকলে পুরো বিতর্কটি থাকে চেঞ্জটির <strong>সম্ভাব্যতা</strong> ট্যাবে। সফটওয়্যারে তখন আপনাকে জিজ্ঞেস করা হয়: একবার হ্যাঁ বললেই ডেভেলপমেন্ট শুরু। ডেটা প্ল্যাটফর্মে আপনি আগেই প্রতিটি মডেল অনুমোদন করেছেন, তাই প্রোডাক্ট ওনার এটি পাস করিয়ে দেন।</li>
+</ul>
+<p><img alt="সম্ভাব্যতা ট্যাব: সম্ভব, ব্যয়বহুল আর অসম্ভব বলে রায় পাওয়া তিনটি পয়েন্ট, প্রতিটিতে কী ঠিক হলো তাসহ" class="screen for-light" height="590" loading="lazy" src="../../../assets/feasibility-light.webp" width="1400" />
+<img alt="সম্ভাব্যতা ট্যাব: সম্ভব, ব্যয়বহুল আর অসম্ভব বলে রায় পাওয়া তিনটি পয়েন্ট, প্রতিটিতে কী ঠিক হলো তাসহ" class="screen for-dark" height="590" loading="lazy" src="../../../assets/feasibility-dark.webp" width="1400" /></p>
+<h2 id="what-a-data-change-does-to-the-data">ডেটার চেঞ্জ ডেটার কী করে<a class="headerlink" href="#what-a-data-change-does-to-the-data" title="Permanent link">&para;</a></h2>
+<p>ডেটা প্ল্যাটফর্মে <strong>আর্কিটেকচার</strong> ট্যাব আপনার আর্কিটেকচার ড্রয়িং আকারে দেখায়, সঙ্গে <strong>.drawio ডাউনলোড করুন</strong> বোতাম। একই ফাইল আপনার রিপোতে থাকে <code>architecture/architecture.drawio</code> নামে। Capra প্রতিটি ধাপে <code>architecture.yaml</code> থেকে এটি নতুন করে আঁকে, তাই নিজের ভার্সন অন্য নামে রাখুন: ছাগলেরা গোছানো স্বভাবের, আপনারটাও গুছিয়ে দেবে।</p>
+<p>ডেটা প্ল্যাটফর্মে টেস্টার আপনার প্রজেক্ট দুবার বিল্ড করেন, একবার main-এ যেমন আছে তেমন, আরেকবার চেঞ্জের পরে যেমন হবে, আর আমাদের একটি স্ক্রিপ্ট দুটোকে মিলিয়ে দেখে। চেঞ্জটির <strong>ডেটা ডিফ</strong> ট্যাব প্রতিটি নড়ে যাওয়া মডেল দেখায়: কোন কলাম গেল, যোগ হলো বা টাইপ বদলাল, কত রো যোগ হলো, বাদ গেল বা বদলাল, আর কোন কোন মডেল ও ড্যাশবোর্ড এটি পড়ে।</p>
+<p>কোনো মডেল ভাঙলে চেঞ্জটি আপনার অপেক্ষায় থাকে, ওই গেটে যিনিই সিদ্ধান্ত নিন না কেন। কিছু মাপা না গেলেও অপেক্ষায় থাকে। প্রতিটি বিল্ডে সময় লাগে, আর Snowflake-এ ওয়্যারহাউস ক্রেডিটও।</p>
+<div class="admonition note">
+<p class="admonition-title">DuckDB-তে পরীক্ষিত</p>
+<p>তুলনাটি আমরা DuckDB-তে চালিয়ে দেখেছি। MotherDuck আর Snowflake একই স্ক্রিপ্ট ব্যবহার করে, তবে আসল অ্যাকাউন্টে এখনো পরীক্ষা করা হয়নি: যেখানে সেটি ব্যর্থ হয়, চেঞ্জটি আপনার অপেক্ষায় থাকে।</p>
+</div>
+<h2 id="why-it-was-decided">কেন সিদ্ধান্তটি হলো<a class="headerlink" href="#why-it-was-decided" title="Permanent link">&para;</a></h2>
+<p>প্রতিটি চেঞ্জের সঙ্গে আপনার রিপোতে একটি নোট থাকে, <code>docs/decisions/ch-&lt;number&gt;.md</code>: আপনি আর প্রোডাক্ট ওনার কী ঠিক করলেন, কখন আর কেন। এটি চেঞ্জের সঙ্গেই মার্জ হয়, তাই কারণগুলো কোডের পাশেই থাকে, Capra থাকুক বা না থাকুক। টাকার অঙ্ক এতে লেখা হয় না।</p>
+<h2 id="before-a-software-release">সফটওয়্যার রিলিজের আগে<a class="headerlink" href="#before-a-software-release" title="Permanent link">&para;</a></h2>
+<p>বাকি সব শেষ হলে <strong>সিকিউরিটি ইঞ্জিনিয়ার</strong> পুরো ভার্সনটি রিভিউ করেন: কে কোথায় পৌঁছাতে পারে, ইনপুট কীভাবে সামলানো হয়, সিক্রেট, ব্যক্তিগত ডেটা আর ডিপেনডেন্সি। তিনি কিছুই বদলান না। যা পান, তা থাকে আপনার রিপোর <code>docs/security/</code>-এ।</p>
+<ul>
+<li><strong>গুরুতর কিছু নেই:</strong> চেঞ্জটি আপনার রিলিজ সিদ্ধান্তের দিকে এগোয়।</li>
+<li><strong>গুরুতর কিছু আছে:</strong> প্রোডাক্ট ওনার রিলিজ আটকে রেখে বিষয়টি টেকনিক্যাল লিডকে দেন। তাঁরা সমাধান নিয়ে একমত হন, আর চেঞ্জটি আবার বিল্ড, টেস্ট ও রিভিউ হয়, সিকিউরিটিসহ। 3 রাউন্ডের পর এটি আপনার কাছে আসে।</li>
+</ul>
+<p>এটি একটি এজেন্টের করা যত্নশীল রিভিউ। যেখানে পেনিট্রেশন টেস্ট বা অডিট দরকার, এটি তার বিকল্প নয়।</p>
+<h2 id="when-you-are-asked">কখন আপনাকে জিজ্ঞেস করা হয়<a class="headerlink" href="#when-you-are-asked" title="Permanent link">&para;</a></h2>
+<p>যে গেটে প্রোডাক্ট ওনার সিদ্ধান্ত নেন, সেখানেও তিনি বিষয়টি আপনার কাছে আনেন যখন:</p>
+<ul>
+<li>চেঞ্জটি কোনো <strong>সুরক্ষিত পাথে</strong> হাত দেয়, যেমন <code>.github/**</code> বা <code>CLAUDE.md</code></li>
+<li>3 রাউন্ড ঠিক করার পরও রিভিউয়ে ব্লকার থেকে যায়, বা পরীক্ষা ব্যর্থ হয়</li>
+<li>চেঞ্জটি তার বাজেট ছাড়িয়ে যায়</li>
+<li>কোনো মেম্বার এমন কিছু জিজ্ঞেস করেন, যার উত্তর ব্রিফ বা আগের সিদ্ধান্তে নেই</li>
+</ul>
+<p>আপনাকে ছাড়া তিনি যা ঠিক করেছেন, তার তালিকা তাঁর পেজে থাকে, আর আপনি তা উল্টে দিতে পারেন।</p>
+<h2 id="what-agents-can-and-cant-do">এজেন্টরা কী পারে আর কী পারে না<a class="headerlink" href="#what-agents-can-and-cant-do" title="Permanent link">&para;</a></h2>
+<p>প্রতিটি এজেন্ট রানারের মেশিনে অপারেটিং সিস্টেমের একটি স্যান্ডবক্সে কাজ করে, চেঞ্জটির নিজস্ব ব্রাঞ্চে।</p>
+<ul>
+<li>সে <strong>পারে</strong> চেঞ্জের ফাইল পড়তে ও লিখতে, আপনার টেস্ট চালাতে, আর পাবলিক রেজিস্ট্রি থেকে প্যাকেজ ইনস্টল করতে।</li>
+<li>সে ওই মেশিনের অন্য ফাইলও <strong>পড়তে পারে</strong>, যেগুলো তার ইউজার পড়তে পারে, নিচেরগুলো বাদে। যে ল্যাপটপে ব্যক্তিগত ফাইল আছে, সেখানে রানারকে <a href="../self-hosting/">আলাদা ইউজার বা আলাদা মেশিন</a> দিন।</li>
+<li>সে <strong>পারে না</strong> আপনার SSH কি বা GitHub ও ক্লাউড ক্রেডেনশিয়াল পড়তে, ওয়েব ব্রাউজ করতে, GitHub-এ পুশ করতে, বা <code>.claude/</code> কিংবা <code>.github/workflows/</code>-এর workflow বদলাতে।</li>
+<li>ডেটা প্ল্যাটফর্মে সে পায় ওই প্রোডাক্টের জন্য আপনার দেওয়া <strong>ডেভেলপমেন্ট</strong> ক্রেডেনশিয়াল, আর কিছু নয়।</li>
+</ul>
+<p>তার হয়ে কমিট আর পুশ করে রানার। <code>main</code>-এ কিছু পৌঁছায় শুধু পুল রিকোয়েস্টের মাধ্যমে, যা আপনি মার্জ করেন, বা গেটের পর Capra-কে মার্জ করতে দেন।</p>
+<h2 id="what-it-costs">খরচ কত<a class="headerlink" href="#what-it-costs" title="Permanent link">&para;</a></h2>
+<p>এজেন্টরা রানারের মেশিনে সাইন ইন করা Claude প্ল্যান ব্যবহার করে, আর Codex-এ সেট করা সিট ব্যবহার করে সেখানকার Codex সাইন ইন। API দামে প্রতিটি চেঞ্জের কত পড়ত, Capra তা দেখায়, আর আপনার ঠিক করা মাসিক <strong>বাজেট সীমায়</strong> টিমকে থামায়। Codex টোকেন জানায়, ডলার নয়, তাই Codex সিট সীমার হিসাবে $0 ধরা হয়।</p>
+<p>প্ল্যান ধাপে প্রোডাক্ট ওনার প্রতিটি চেঞ্জের খরচ আন্দাজ করেন, আর চেঞ্জ বাজেটের তুলনায় সেটির আকার ঠিক হয় <strong>ছোট</strong>, <strong>মাঝারি</strong> বা <strong>বড়</strong>; আকারটি কার্ডে দেখা যায়। আপনার ব্রিফে <em>ফলাফল</em> থাকলে প্ল্যান বলে দেয় চেঞ্জটি কোনটিতে কাজে লাগছে, আর রিভিউ বলে সেটি পূরণ হলো কি না।</p>
+
+
+
+
+
+
+
+  
+  
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  উপরে ফিরে যাও
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <nav class="foot" aria-label="সাইট">
+  <div><strong>Capra</strong><p>কাজ করিয়ে নিন। শেষ কথা থাকুক আপনার।</p></div>
+  
+  <div><strong>শুরু</strong><ul><li><a href="../quick-start/">কুইক স্টার্ট</a></li><li><a href="./">একটি চেঞ্জ কীভাবে এগোয়</a></li><li><a href="../own-lifecycle/">আপনার নিজের লাইফসাইকেল</a></li><li><a href="../data-platform/">ডেটা প্ল্যাটফর্ম</a></li></ul></div>
+  
+  <div><strong>আপনার টিমের জন্য</strong><ul><li><a href="../people/">মানুষজন ও রোল</a></li><li><a href="../sso/">SSO সেটআপ</a></li><li><a href="../self-hosting/">নিজে রানার হোস্ট করা</a></li><li><a href="../../pricing/">দাম</a></li></ul></div>
+  
+  <div><strong>ভরসা ও সাহায্য</strong><ul><li><a href="../what-we-hold/">আমরা কী রাখি</a></li><li><a href="../questions/">প্রশ্নোত্তর</a></li><li><a href="https://github.com/datnguye">GitHub</a></li></ul></div>
+  
+</nav>
+<div class="md-copyright">এই সাইট কোনো কুকি বসায় না, কোনো ট্র্যাকারও নেই। Montserrat ফন্টটি SIL Open Font License-এর আওতায়।</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.tabs", "navigation.tabs.sticky", "navigation.sections", "navigation.indexes", "navigation.top", "content.code.copy", "content.tabs.link", "search.highlight", "search.suggest"], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "\u0995\u09cd\u09b2\u09bf\u09aa\u09ac\u09cb\u09b0\u09cd\u09a1\u09c7 \u0995\u09aa\u09bf \u09b9\u09df\u09c7\u099b\u09c7", "clipboard.copy": "\u0995\u09cd\u09b2\u09bf\u09aa\u09ac\u09cb\u09b0\u09cd\u09a1\u09c7 \u0995\u09aa\u09bf \u0995\u09b0\u09c1\u09a8", "search.result.more.one": "\u098f\u0987 \u09aa\u09c3\u09b7\u09cd\u09a0\u09be\u09af\u09bc \u0986\u09b0\u0993 \u09e7\u099f\u09bf \u0986\u099b\u09c7", "search.result.more.other": "\u098f\u0987 \u09aa\u09c3\u09b7\u09cd\u09a0\u09be\u09af\u09bc \u0986\u09b0\u0993 #\u099f\u09bf \u0986\u099b\u09c7", "search.result.none": "\u0995\u09bf\u099b\u09c1 \u09aa\u09be\u0993\u09df\u09be \u09af\u09be\u09df\u09a8\u09bf", "search.result.one": "\u09e7 \u099f\u09be \u09a1\u0995\u09c1\u09ae\u09c7\u09a8\u09cd\u099f", "search.result.other": "# \u099f\u09be \u09a1\u0995\u09c1\u09ae\u09c7\u09a8\u09cd\u099f", "search.result.placeholder": "\u09b8\u09be\u09b0\u09cd\u099a \u099f\u09be\u0987\u09aa \u0995\u09b0\u09c1\u09a8", "search.result.term.missing": "\u0985\u09a8\u09c1\u09aa\u09b8\u09cd\u09a5\u09bf\u09a4", "select.version": "\u09b8\u0982\u09b8\u09cd\u0995\u09b0\u09a3 \u09a8\u09bf\u09b0\u09cd\u09ac\u09be\u099a\u09a8 \u0995\u09b0\u09c1\u09a3"}, "version": null}</script>
+    
+    
+      <script src="../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="../../../assets/capra.js"></script>
+      
+    
+  </body>
+</html>

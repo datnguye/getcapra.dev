@@ -1,0 +1,1260 @@
+
+<!doctype html>
+<html lang="fr" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Write down what you want. A team of AI agents plans, builds and checks it in your repo, and one Product owner brings you only the decisions that are yours.">
+      
+      
+      
+        <link rel="canonical" href="https://getcapra.dev/fr/">
+      
+      
+      
+        <link rel="next" href="guide/">
+      
+      
+        
+          <link rel="alternate" href="/" hreflang="en">
+        
+          <link rel="alternate" href="/zh/" hreflang="zh">
+        
+          <link rel="alternate" href="/hi/" hreflang="hi">
+        
+          <link rel="alternate" href="/es/" hreflang="es">
+        
+          <link rel="alternate" href="/ar/" hreflang="ar">
+        
+          <link rel="alternate" href="/fr/" hreflang="fr">
+        
+          <link rel="alternate" href="/bn/" hreflang="bn">
+        
+          <link rel="alternate" href="/pt/" hreflang="pt">
+        
+          <link rel="alternate" href="/id/" hreflang="id">
+        
+          <link rel="alternate" href="/ru/" hreflang="ru">
+        
+          <link rel="alternate" href="/vi/" hreflang="vi">
+        
+      
+      
+      <link rel="icon" href="../assets/capra.svg">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>Faites construire. Gardez la main. - Capra</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+    
+    
+      <link rel="stylesheet" href="../assets/capra.css">
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+
+
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#f8f7f1">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#13130f">
+<link rel="apple-touch-icon" href="../assets/touch-icon.png">
+<meta property="og:site_name" content="Capra">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Faites construire. Gardez la main.">
+<meta property="og:description" content="Écrivez ce que vous voulez. Une équipe d’agents IA planifie, construit et vérifie dans votre dépôt, et un seul Product owner ne vous soumet que les décisions qui vous reviennent.">
+<meta property="og:url" content="https://getcapra.dev/fr/">
+<meta property="og:image" content="https://getcapra.dev/assets/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Capra: Get it built. Keep the say.">
+<meta name="twitter:card" content="summary_large_image">
+
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="capra-light" data-md-color-primary="custom" data-md-color-accent="custom">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+    </div>
+    <div data-md-component="announce">
+      
+        <aside class="md-banner">
+          <div class="md-banner__inner md-grid md-typeset">
+            
+            Les inscriptions ne sont pas encore ouvertes. En attendant, <a href="guide/how-it-works/">voyez comment ça marche</a>.
+          </div>
+          
+        </aside>
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow md-header--lifted" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="En-tête">
+    <a href="./" title="Capra" class="md-header__button md-logo" aria-label="Capra" data-md-component="logo">
+      
+  <img src="../assets/capra.svg" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Capra
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Faites construire. Gardez la main.
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="capra-light" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Switch to dark"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Switch to light"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+      <div class="md-header__option">
+  <div class="md-select">
+    
+    <button class="md-header__button md-icon" aria-label="Sélectionner la langue">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m12.87 15.07-2.54-2.51.03-.03A17.5 17.5 0 0 0 14.07 6H17V4h-7V2H8v2H1v2h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2zm-2.62 7 1.62-4.33L19.12 17z"/></svg>
+    </button>
+    <div class="md-select__inner">
+      <ul class="md-select__list">
+        
+          <li class="md-select__item">
+            <a href="/" hreflang="en" class="md-select__link">
+              English
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="/zh/" hreflang="zh" class="md-select__link">
+              简体中文
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="/hi/" hreflang="hi" class="md-select__link">
+              हिन्दी
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="/es/" hreflang="es" class="md-select__link">
+              Español
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="/ar/" hreflang="ar" class="md-select__link">
+              العربية
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="/fr/" hreflang="fr" class="md-select__link">
+              Français
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="/bn/" hreflang="bn" class="md-select__link">
+              বাংলা
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="/pt/" hreflang="pt" class="md-select__link">
+              Português
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="/id/" hreflang="id" class="md-select__link">
+              Bahasa Indonesia
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="/ru/" hreflang="ru" class="md-select__link">
+              Русский
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="/vi/" hreflang="vi" class="md-select__link">
+              Tiếng Việt
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</div>
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Rechercher" placeholder="Rechercher" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Recherche">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Effacer" aria-label="Effacer" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initialisation de la recherche
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+    
+      
+<nav class="md-tabs" aria-label="Onglets" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+    
+  
+  
+    <li class="md-tabs__item md-tabs__item--active">
+      <a href="./" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Accueil
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="guide/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Guide
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+    
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+
+        
+      
+<main class="home" id="home">
+  <section class="hero"><div class="in">
+    <h1>Faites construire. Gardez la main.</h1>
+    <p class="sub">Écrivez ce que vous voulez. Une équipe d’agents IA le planifie, le construit et le vérifie dans votre dépôt, et un seul Product owner ne vous soumet que les décisions qui vous reviennent.</p>
+    <div class="acts"><a class="btn main" href="guide/how-it-works/">Voir comment ça marche</a><a class="btn" href="guide/quick-start/">Démarrage rapide</a></div>
+    <div class="shot">
+      
+      <picture class="for-light">
+        <source media="(max-width: 44em)" srcset="../assets/office-phone-light.webp" width="780" height="1040">
+        <img src="../assets/office-light.webp" width="1440" height="670" loading="lazy" alt="La page Bureau : un Product owner avec deux éléments qui attendent votre avis, et le dernier passage de relais de l’équipe">
+      </picture>
+      
+      <picture class="for-dark">
+        <source media="(max-width: 44em)" srcset="../assets/office-phone-dark.webp" width="780" height="1040">
+        <img src="../assets/office-dark.webp" width="1440" height="670" loading="lazy" alt="La page Bureau : un Product owner avec deux éléments qui attendent votre avis, et le dernier passage de relais de l’équipe">
+      </picture>
+      
+    </div>
+  </div></section>
+
+  <section class="band"><div class="in">
+    <h2>Les outils changent tous les jours. Ces trois choses, non.</h2>
+    <p class="sub">Les bonnes équipes ont toujours travaillé ainsi. Avec Capra, chaque changement est livré de cette façon.</p>
+    <div class="lasts">
+      <div><h3>Quelqu’un doit décider</h3><p>Vous choisissez ce qui attend votre accord. Le Product owner répond à ce que votre brief dit déjà, indique ce qu’il a décidé seul, et vous pouvez le contredire. Votre journée va aux quelques arbitrages qui ont besoin de vous.</p></div>
+      <div><h3>Quelqu’un demandera pourquoi</h3><p>Dans deux ans, une personne, ou un meilleur modèle, devra modifier tout cela. La spec et ce que l’équipe a appris sont dans votre dépôt, en Markdown brut, à côté du code. Ils sont à vous, avec ou sans Capra.</p></div>
+      <div><h3>Personne ne doit noter sa propre copie</h3><p>Un Tech lead met la spec à l’épreuve avant qu’elle soit construite. En logiciel, un agent construit ensuite, un autre teste, un troisième relit, et un Ingénieur sécurité cherche les failles avant toute release. Ce qui échoue repart, et ce qui vous parvient arrive avec le rapport.</p></div>
+    </div>
+  </div></section>
+
+  <section><div class="in">
+    <h2>D’une page en langage courant à une pull request fusionnée</h2>
+    <p class="sub">Vous écrivez le brief. L’équipe se charge du reste de l’ascension.</p>
+    
+    <ol class="walk">
+      
+    <li>
+      <div class="say"><h3>Brief</h3><p>Dites ce que c’est, quel est le problème et ce qui est dans le périmètre. Le Product owner lit à mesure que vous écrivez, pose des questions sur ce qui reste flou et transforme le périmètre en changements à approuver.</p><a href="guide/quick-start/">Écrire votre premier brief</a></div>
+      <div class="pic">
+        
+        <picture class="for-light">
+          <source media="(max-width: 44em)" srcset="../assets/step-brief-phone-light.webp" width="724" height="940">
+          <img src="../assets/step-brief-light.webp" width="1616" height="910" loading="lazy" alt="Le brief : ce que c’est, le problème et les personnes concernées, en une ou deux phrases chacun">
+        </picture>
+        
+        <picture class="for-dark">
+          <source media="(max-width: 44em)" srcset="../assets/step-brief-phone-dark.webp" width="724" height="940">
+          <img src="../assets/step-brief-dark.webp" width="1616" height="910" loading="lazy" alt="Le brief : ce que c’est, le problème et les personnes concernées, en une ou deux phrases chacun">
+        </picture>
+        
+      </div>
+    </li>
+    
+      
+    <li>
+      <div class="say"><h3>Contre-examen</h3><p>Avant de construire quoi que ce soit, un Tech lead démonte la spec : ce qui est possible, ce qui est coûteux, ce qui ne l’est pas, avec le pour et le contre. Il se met d’accord avec le Product owner, ou ils vous soumettent la question.</p><a href="guide/how-it-works/">Le parcours d’un changement</a></div>
+      <div class="pic">
+        
+        <picture class="for-light">
+          <source media="(max-width: 44em)" srcset="../assets/step-challenge-phone-light.webp" width="724" height="1180">
+          <img src="../assets/step-challenge-light.webp" width="1720" height="1026" loading="lazy" alt="Faisabilité : trois points d’une spec, un possible, un coûteux et un impossible, chacun avec ce qui a été tranché">
+        </picture>
+        
+        <picture class="for-dark">
+          <source media="(max-width: 44em)" srcset="../assets/step-challenge-phone-dark.webp" width="724" height="1180">
+          <img src="../assets/step-challenge-dark.webp" width="1720" height="1026" loading="lazy" alt="Faisabilité : trois points d’une spec, un possible, un coûteux et un impossible, chacun avec ce qui a été tranché">
+        </picture>
+        
+      </div>
+    </li>
+    
+      
+    <li>
+      <div class="say"><h3>Décider</h3><p>Seul ce qui vous revient arrive jusqu’à vous, avec qui le demande, pourquoi cela vous parvient et ce que fait votre réponse. Le Product owner tranche les cas sans réserve, les liste, et vous pouvez contredire chacun d’eux.</p><a href="guide/people/">Choisir ce qui vous consulte</a></div>
+      <div class="pic">
+        
+        <picture class="for-light">
+          <source media="(max-width: 44em)" srcset="../assets/step-decide-phone-light.webp" width="724" height="1490">
+          <img src="../assets/step-decide-light.webp" width="1480" height="846" loading="lazy" alt="Un élément qui attend votre avis : une spec validée par l’équipe, avec Approuver et Demander des modifications">
+        </picture>
+        
+        <picture class="for-dark">
+          <source media="(max-width: 44em)" srcset="../assets/step-decide-phone-dark.webp" width="724" height="1490">
+          <img src="../assets/step-decide-dark.webp" width="1480" height="846" loading="lazy" alt="Un élément qui attend votre avis : une spec validée par l’équipe, avec Approuver et Demander des modifications">
+        </picture>
+        
+      </div>
+    </li>
+    
+      
+    <li>
+      <div class="say"><h3>Vérifier</h3><p>Un agent construit, un autre teste, un troisième relit. Ce qu’ils trouvent repart en correction. Puis le changement arrive sous forme de pull request sur GitHub, avec sa spec, ses tests et sa revue.</p><a href="guide/what-we-hold/">Ce qui reste dans votre dépôt</a></div>
+      <div class="pic">
+        
+        <picture class="for-light">
+          <source media="(max-width: 44em)" srcset="../assets/step-check-phone-light.webp" width="944" height="898">
+          <img src="../assets/step-check-light.webp" width="1480" height="556" loading="lazy" alt="Un registre de revue : quatre constats, de majeur à détail, tous corrigés">
+        </picture>
+        
+        <picture class="for-dark">
+          <source media="(max-width: 44em)" srcset="../assets/step-check-phone-dark.webp" width="944" height="898">
+          <img src="../assets/step-check-dark.webp" width="1480" height="556" loading="lazy" alt="Un registre de revue : quatre constats, de majeur à détail, tous corrigés">
+        </picture>
+        
+      </div>
+    </li>
+    
+    </ol>
+  </div></section>
+
+  <section class="band"><div class="in">
+    <h2>Voici les chèvres</h2>
+    <p class="sub">Chaque poste a une seule mission. Tout poste peut aussi revenir à un collègue, ou à un collègue avec un agent.</p>
+    <ul class="herd">
+      
+      <li><img src="../assets/goats/po.svg" width="96" height="86" loading="lazy" alt=""><div><h3>Product owner</h3><p>Répond à l’équipe à partir de votre brief ; seul ce membre vous parle.</p></div></li>
+      
+      <li><img src="../assets/goats/architect.svg" width="96" height="86" loading="lazy" alt=""><div><h3>Architecte</h3><p>Écrit la spec, ou l’architecture d’une plateforme de données.</p></div></li>
+      
+      <li><img src="../assets/goats/techlead.svg" width="96" height="86" loading="lazy" alt=""><div><h3>Tech lead</h3><p>Met la spec à l’épreuve avant que quiconque la construise.</p></div></li>
+      
+      <li><img src="../assets/goats/designer.svg" width="96" height="86" loading="lazy" alt=""><div><h3>Designer</h3><p>Dessine ce que les gens verront, avant que ce soit construit.</p></div></li>
+      
+      <li><img src="../assets/goats/developer.svg" width="96" height="86" loading="lazy" alt=""><div><h3>Développeur</h3><p>Construit le changement, tests d’abord, sur sa propre branche.</p></div></li>
+      
+      <li><img src="../assets/goats/tester.svg" width="96" height="86" loading="lazy" alt=""><div><h3>Testeur</h3><p>Lance toutes les vérifications et dit si elles passent.</p></div></li>
+      
+      <li><img src="../assets/goats/reviewer.svg" width="96" height="86" loading="lazy" alt=""><div><h3>Reviewer</h3><p>Relit le changement au regard de sa spec et nomme ce qui le bloque.</p></div></li>
+      
+      <li><img src="../assets/goats/security.svg" width="96" height="86" loading="lazy" alt=""><div><h3>Ingénieur sécurité</h3><p>Cherche ce qu’une release expose, avant qu’elle parte.</p></div></li>
+      
+      <li><img src="../assets/goats/librarian.svg" width="96" height="86" loading="lazy" alt=""><div><h3>Documentaliste</h3><p>Veille à ce que la doc dise vrai sur ce qui a été livré.</p></div></li>
+      
+    </ul>
+    <p class="note">L’équipe d’une plateforme de données compte aussi un Analyste, un Modélisateur et un Analytics engineer. Pour tout le reste, nommez vos propres rôles.</p>
+  </div></section>
+
+  <section><div class="in">
+    <h2>Logiciel, données ou un travail à vous</h2>
+    <p class="sub">Chaque type de travail a ses étapes. Celles qui sont encadrées vous consultent par défaut ; cela se change pour chacune.</p>
+    <div class="two three">
+      <div class="flow"><h3>Logiciel</h3><p>Fonctionnalités et correctifs dans le dépôt que vous avez déjà, ou dans un dépôt vide.</p>
+        <ol><li>Plan</li><li>Spec</li><li class="gate">Faisabilité</li><li class="gate">Maquette</li><li>Build</li><li>Test</li><li>Revue</li><li>Docs</li><li>Sécurité</li><li class="gate">Release</li></ol></div>
+      <div class="flow"><h3>Plateforme de données</h3><p>Des modèles dbt à partir de l’architecture, sur DuckDB, MotherDuck ou Snowflake. Ou importez le projet dbt que vous avez.</p>
+        <ol><li>Plan</li><li class="gate">Architecture</li><li class="gate">Outils</li><li class="gate">Besoins</li><li class="gate">Conceptuel</li><li class="gate">Logique</li><li>Faisabilité</li><li>dbt</li><li>Test</li><li>Physique</li><li>Revue</li><li>Docs</li><li>Fusion</li></ol></div>
+      <div class="flow"><h3>Le vôtre</h3><p>Une étude, une campagne, un contrat : tout ce qui finit en fichiers. Nommez les étapes et qui y travaille.</p>
+        <ol><li>Plan</li><li class="gate">Question</li><li>Brouillon</li><li>Vérification des faits</li><li class="gate">Version finale</li><li>Terminé</li></ol></div>
+    </div>
+    <div class="acts"><a class="btn" href="guide/how-it-works/">Le parcours d’un changement</a></div>
+  </div></section>
+
+  <section class="band"><div class="in">
+    <h2>Le travail tourne chez vous</h2>
+    <dl class="facts">
+      <div><dt>Nous hébergeons le portail, vous faites tourner le travail</dt><dd>Un runner sur votre machine fait le travail de construction, avec votre propre Claude Code ou Codex et votre connexion GitHub. Nous n’en détenons jamais aucun.</dd></div>
+      <div><dt>Les agents travaillent dans un bac à sable</dt><dd>Ils ne peuvent ni lire vos clés SSH ou votre connexion GitHub, ni pousser. Un changement qui touche un chemin protégé vous consulte toujours.</dd></div>
+      <div><dt>Les dépenses s’arrêtent au plafond</dt><dd>Fixez un budget pour chaque mois et chaque changement. Au plafond, l’équipe se met en pause et vous consulte.</dd></div>
+      <div><dt>Votre connexion, votre historique</dt><dd>Google ou GitHub, ou le SSO avec Entra ID, Okta et d’autres sur un serveur à vous. Chaque changement fait par une personne figure dans un journal d’audit, et rien dans Capra ne modifie ni ne supprime une entrée.</dd></div>
+    </dl>
+    <p class="note">Ce que nous conservons : votre brief et votre conversation avec le Product owner, les rapports de chaque changement et les fichiers qu’il a touchés, le dossier <code>docs/</code> de votre dépôt et un journal de ce que chaque agent a fait. <a href="guide/what-we-hold/">La liste complète</a></p>
+    <div class="acts"><a class="btn" href="guide/self-hosting/">Ce qui tourne chez vous</a></div>
+  </div></section>
+
+  <section><div class="in">
+    <h2>Fonctionne avec ce que vous avez déjà</h2>
+    <dl class="tools">
+      <div><dt>GitHub</dt><dd>Chaque changement est une pull request dans votre dépôt</dd></div>
+      <div><dt>Claude Code</dt><dd>Occupe les postes, avec votre propre abonnement</dd></div>
+      <div><dt>Codex</dt><dd>Occupe tout poste que vous lui confiez</dd></div>
+      <div><dt>dbt</dt><dd>Construit et teste les modèles d’une plateforme de données</dd></div>
+      <div><dt>Snowflake, MotherDuck, DuckDB</dt><dd>Hébergent les données sur lesquelles reposent les modèles</dd></div>
+      <div><dt>draw.io</dt><dd>Ouvre le schéma d’architecture</dd></div>
+      <div><dt>Obsidian</dt><dd>Ouvre la doc de votre dépôt sous forme de notes liées</dd></div>
+      <div><dt>Entra ID, Okta et d’autres</dt><dd>Connectent vos équipes, sur un serveur à vous</dd></div>
+    </dl>
+  </div></section>
+
+  <section id="pricing" class="band"><div class="in">
+    <h2>Payez ce qui est livré</h2>
+    <p class="sub">Jamais au siège, et aucune marge sur les tokens. Un changement qui échoue, s’arrête ou est encore en cours ne coûte rien.</p>
+    
+
+<div class="plans">
+  <div class="plan"><h3>Free</h3><p class="price">$0</p><p class="year">10 changements livrés par mois inclus</p>
+    <p class="who">Pour découvrir Capra sur un vrai produit, aussi longtemps que vous voulez.</p>
+    <ul><li>1 produit</li><li>Une organisation Free par personne</li><li>Connexion avec Google ou GitHub</li><li>Hébergé pour vous</li><li>Aide par le guide</li></ul>
+    </div>
+  <div class="plan pick"><h3>Team</h3><p class="price">$2 <small>par changement livré</small></p><p class="year">plus $9 par mois d’hébergement</p>
+    <p class="who">Pour une équipe qui livre avec Capra chaque semaine.</p>
+    <ul><li>Jusqu’à 5 produits</li><li>Connexion avec Google ou GitHub</li><li>Hébergé pour vous</li><li>Support par e-mail</li></ul>
+    </div>
+  <div class="plan"><h3>Business</h3><p class="price">$2 <small>par changement livré</small></p><p class="year">plus $199 par mois d’hébergement</p>
+    <p class="who">Pour plusieurs équipes qui remarquent quand une base de données tombe.</p>
+    <ul><li>Jusqu’à 20 produits</li><li>Toutes les fonctionnalités</li><li>Un serveur à vous, avec votre SSO</li><li>Une base de données de secours qui prend le relais</li><li>Support prioritaire</li></ul>
+    </div>
+</div>
+<div class="byoc"><div><h3>BYOC : apportez votre propre cloud</h3><p>Faites tourner tout Capra dans votre propre compte cloud, avec une licence annuelle à partir de $6,000, dont le prix dépend de ce que vous livrez. Installez-le vous-même, ou demandez-nous de le faire : nous convenons d’abord de la charge avec vous, puis nous la facturons. Vous payez en plus votre fournisseur cloud, directement.</p></div>
+  </div>
+<p class="note">Ce sont les tarifs prévus pour l’ouverture des inscriptions. Elles ne sont pas encore ouvertes : <a href="https://github.com/datnguye">suivez-nous sur GitHub</a>.</p>
+    <p class="note">Chaque plan comprend toute l’équipe, tous les cycles de vie, les rôles et le journal d’audit. Le SSO avec votre propre fournisseur d’identité est inclus dans Business et BYOC, qui ont leur propre serveur. Les prix sont en USD, hors taxes. <a href="pricing/">Ce que coûte un mois</a></p>
+  </div></section>
+
+  <section class="band"><div class="in split">
+    <div><h2>Dernièrement, dans Capra</h2><p class="sub">Ce que nous avons terminé récemment.</p></div>
+    <ol class="lately">
+      
+      <li><time datetime="2026-12-25">25 déc.</time><span>Capra parle onze langues, dont l’arabe de droite à gauche</span></li>
+      
+      <li><time datetime="2026-12-25">25 déc.</time><span>La connexion peut demander un code depuis votre téléphone</span></li>
+      
+      <li><time datetime="2026-12-25">25 déc.</time><span>L’architecture d’une plateforme de données est aussi un schéma draw.io</span></li>
+      
+      <li><time datetime="2026-12-24">24 déc.</time><span>L’Accueil place en tête les produits qui ont besoin de vous</span></li>
+      
+      <li><time datetime="2026-12-24">24 déc.</time><span>Un poste peut travailler avec Codex</span></li>
+      
+      <li><time datetime="2026-12-23">23 déc.</time><span>Chaque changement nomme le résultat attendu de votre brief qu’il sert</span></li>
+      
+    </ol>
+  </div></section>
+
+  <section><div class="in">
+    <h2>Avant que vous posiez la question</h2>
+    <div class="asks">
+      <details><summary>Dois-je lire tout le code ?</summary><p>Non, mais rien ne vous en empêche. Vous recevez la spec du changement, ses résultats de tests, sa revue et sa pull request, et vous décidez aux validations que vous avez choisies. En logiciel, la release vous consulte par défaut.</p></details>
+      <details><summary>Mon code quitte-t-il ma machine ?</summary><p>Les agents tournent sur votre machine et envoient ce qu’ils lisent à Claude, ou Codex, dans le cadre de votre propre accord avec eux. Nous recevons les fichiers touchés par un changement et votre dossier <code>docs/</code>, pour vous montrer le travail. <a href="guide/what-we-hold/">La liste complète</a></p></details>
+      <details><summary>Que dois-je payer en plus de Capra ?</summary><p>Votre propre abonnement Claude, et une machine pour le runner : un ordinateur portable suffit pour commencer. Vous fixez un plafond pour le mois ; une fois atteint, l’équipe s’arrête et vous consulte.</p></details>
+      <details><summary>Et si je pars ?</summary><p>Le code, les specs, les tests et les raisons de chaque décision sont déjà dans votre dépôt, en fichiers simples. Il n’y a rien à exporter.</p></details>
+      <details><summary>Quand est-ce un mauvais choix ?</summary><p>Pour un correctif de deux lignes. Chaque changement passe par les mêmes étapes, et c’est beaucoup de cérémonie pour une coquille.</p></details>
+    </div>
+    <div class="acts"><a class="btn" href="guide/questions/">Autres questions</a></div>
+  </div></section>
+
+  <section class="band"><div class="in end">
+    <div class="trail" aria-hidden="true"><img src="../assets/goats/librarian.svg" width="96" height="86" loading="lazy" alt=""><img src="../assets/goats/tester.svg" width="96" height="86" loading="lazy" alt=""><img src="../assets/goats/developer.svg" width="96" height="86" loading="lazy" alt=""><img src="../assets/goats/techlead.svg" width="96" height="86" loading="lazy" alt=""><img src="../assets/goats/po.svg" width="96" height="86" loading="lazy" alt=""></div>
+    <h2>Un brief. Une équipe. Laissez grimper les chèvres.</h2>
+    <div class="acts"><a class="btn main" href="guide/how-it-works/">Voir comment ça marche</a></div>
+  </div></section>
+</main>
+
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+                
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" hidden>
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="./" title="Capra" class="md-nav__button md-logo" aria-label="Capra" data-md-component="logo">
+      
+  <img src="../assets/capra.svg" alt="logo">
+
+    </a>
+    Capra
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Accueil
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="guide/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Guide
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2" id="__nav_2_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Guide
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_2" id="__nav_2_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Démarrer
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Démarrer
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="guide/quick-start/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Démarrage rapide
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="guide/plain-words/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sans écrire de code
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="guide/how-it-works/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Le parcours d’un changement
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="guide/own-lifecycle/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Votre propre cycle de vie (AI-DLC)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="guide/data-platform/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Plateformes de données
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_3" id="__nav_2_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Préparer pour votre équipe
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Préparer pour votre équipe
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="guide/people/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Personnes et rôles
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="guide/sso/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Configurer le SSO
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="guide/self-hosting/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Héberger ses runners
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="guide/what-we-hold/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ce que nous conservons
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="guide/questions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Questions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+                
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" hidden>
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table des matières">
+  
+  
+  
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Retour en haut de la page
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <nav class="foot" aria-label="Site">
+  <div><strong>Capra</strong><p>Faites construire. Gardez la main.</p></div>
+  
+  <div><strong>Démarrer</strong><ul><li><a href="guide/quick-start/">Démarrage rapide</a></li><li><a href="guide/how-it-works/">Le parcours d’un changement</a></li><li><a href="guide/own-lifecycle/">Votre propre cycle de vie</a></li><li><a href="guide/data-platform/">Plateformes de données</a></li></ul></div>
+  
+  <div><strong>Pour votre équipe</strong><ul><li><a href="guide/people/">Personnes et rôles</a></li><li><a href="guide/sso/">Configurer le SSO</a></li><li><a href="guide/self-hosting/">Héberger ses runners</a></li><li><a href="pricing/">Tarifs</a></li></ul></div>
+  
+  <div><strong>Confiance et aide</strong><ul><li><a href="guide/what-we-hold/">Ce que nous conservons</a></li><li><a href="guide/questions/">Questions</a></li><li><a href="https://github.com/datnguye">GitHub</a></li></ul></div>
+  
+</nav>
+<div class="md-copyright">Ce site ne dépose aucun cookie et n’a aucun traceur. Montserrat est distribuée sous la SIL Open Font License.</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.tabs", "navigation.tabs.sticky", "navigation.sections", "navigation.indexes", "navigation.top", "content.code.copy", "content.tabs.link", "search.highlight", "search.suggest"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copi\u00e9 dans le presse-papier", "clipboard.copy": "Copier dans le presse-papier", "search.result.more.one": "1 de plus sur cette page", "search.result.more.other": "# de plus sur cette page", "search.result.none": "Aucun document trouv\u00e9", "search.result.one": "1 document trouv\u00e9", "search.result.other": "# documents trouv\u00e9s", "search.result.placeholder": "Taper pour d\u00e9marrer la recherche", "search.result.term.missing": "Non trouv\u00e9", "select.version": "S\u00e9lectionner la version"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="../assets/capra.js"></script>
+      
+    
+  </body>
+</html>
